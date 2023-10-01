@@ -1,0 +1,1 @@
+pandoc -f docx 변환.docx -t gfm -o 변환.md
