@@ -1,104 +1,33 @@
+<pre>
+      
+█▀█ █░█ ▀█▀ █ █▄░█ █▀▀ █▀ ▄▄ █▀█ █▀▀ █▀▀ █▀█ █▀▄▀█ █▀▄▀█ █▀▀ █▄░█ █▀▄ █▀▀ █▀█ 
+█▀▄ ▀▀█ ░█░ █ █░▀█ █▄█ ▄█ ░░ █▀▄ ██▄ █▄▄ █▄█ █░▀░█ █░▀░█ ██▄ █░▀█ █▄▀ ██▄ █▀▄
+  
+</pre>
 
-[Github 저장소에서 커밋 히스토리를 삭제하는 방법](https://tecadmin.net/delete-commit-history-in-github/)
+## R4tings Recommender 오픈소스 추천엔진
 
-https://miracleground.tistory.com/entry/GitHub-%ED%86%A0%ED%81%B0-%EC%9D%B8%EC%A6%9D-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%ED%95%98%EA%B8%B0-%EC%98%A4%EB%A5%98-%ED%95%B4%EA%B2%B0-remote-Support-for-password-authentication-was-removed-on-August-13-2021-Please-use-a-personal-access-token-instead
+추천 시스템은 많은 양의 정보 안에서 사용자가 적합한 정보를 선택할 수 있도록 도와주는 시스템으로, GroupLens Research의 [LensKit](https://lenskit.org/), 아파치 소프트웨어 재단의 [Apache Mahout](https://mahout.apache.org/)과 [Apache PredictionIO](https://predictionio.apache.org/) 등, 다양한 형태의 추천 컴포넌트나 시스템들이 오픈소스로도 제공되고 있으나, 추천 모델이 기본 수식만 구현되어 있거나, 블랙박스(black-box)로 제공되는 등 학술 연구나 상용화 목적의 개념 증명(PoC, Proof of Concept)을 위한 프로토타입 설계 및 구현 단계에서, 적용 영역에 따라 수식과 데이터의 내부 흐름을 미세 조정하고 유연하게 대응하기가 쉽지 않습니다. 또한, 웹 기반의 Notebook을 제공하는 Apache Zeppelin이나 Jupyter Notebook, 또는 Rmarkdown으로 추천 시스템을 구현해볼 수 있으나, 이는 분석가의 업무 흐름에 따라 하나의 Notebook에서 데이터와 처리를 표현하게 하는 목적으로 실제로 독립 시스템으로 구현하기에는 고려할 사항이 적지 않습니다.
 
+이러한 이유로 “R4tings Recommender 오픈소스 추천엔진”은 추천을 위한 통계나 기계 학습 기법들은 수정 없이 재사용 가능한 고차 함수로 제공하고, 수정되거나 새로운 기법을 적용하여 만들어진 고차 함수는 기존 고차 함수와 조합하거나, 컴포넌트로 제공되는 파이프라인을 통하여 다양한 도메인에 적용할 수 있도록, 추천하는 과정들을 단계별로 분해하여 하나의 파이프라인으로 연결하여 병렬 처리 할 수 있게 하는 것을 목표로 합니다.
 
-[MP4압축](https://www.videosmaller.com/ko/)
+“R4tings Recommender 오픈소스 추천엔진”은 전통적인 통계나 기계 학습 기반의 추천 모델들의 기본 구현체인 “[R4tings Recommender](https://github.com/r4tings/recommender/tree/main/recommender)”와 실행 예제들인 “[R4tings Recommender Examples](https://github.com/r4tings/recommender/tree/main/recommender-examples)"의 두 개의 프로젝트를 포함하고 있어 추천 처리 과정을 단계별로 분해하여 내부 흐름을 쉽게 이해하고, 추천을 위한 통계나 기계 학습 기법들을 손쉽게 수정하거나 확장 또는 재사용할 수 있습니다.
 
-[![](https://markdown-videos-api.jorgenkh.no/youtube/dQw4w9WgXcQ)](https://youtu.be/dQw4w9WgXcQ)
+“**R4tings Recommender 오픈소스 추천엔진**”의 최종 목표는 1) 전통적인 통계나 기계 학습 기반 추천 모델들의 구현체 제공을 통한 추천 시스템의 학습과 이해, 2) 시뮬레이터나 프로토타이핑을 통한 학술 연구 목적에서의 이론 검증, 3) 상용 수준의 추천 시스템 구현을 용이하게 하는 것입니다.
 
-
-Github wikis git clone 
-[https:/r4tings/r4tings-recommender-examples/r4tings-recommender-examples.wiki.git](https://github.com/r4tings/r4tings-recommender-examples.wiki.git)
-
-Awesome GitHub Wikis
-https://github.com/MyHoneyBadger/awesome-github-wiki
-
-다국어 참조
-https://github.com/ethereum/wiki
-
-** 수식 테스트 
-
-https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions
-
-https://www.mathjax.org/#demo
-
-[LaTeX to SVG](https://viereck.ch/latex-to-svg/)
-
-**The Cauchy-Schwarz Inequality**
-
-$$\left( \sum_{k=1}^n a_k b_k \right)^2 \leq \left( \sum_{k=1}^n a_k^2 \right) \left( \sum_{k=1}^n b_k^2 \right)$$
-
-This expression uses `\$` to display a dollar sign: $\sqrt{\$4}$
-
-수식 참고
-https://en.wikibooks.org/wiki/LaTeX/Mathematics
-```
-\[
- \begin{matrix}
-  a & b & c \\
-  d & e & f \\
-  g & h & i
- \end{matrix}
-\]
-```
-=>
-```
-$$
- \begin{matrix}
-  a & b & c \\
-  d & e & f \\
-  g & h & i
- \end{matrix}
-$$
-
-```
-=
-
-$$
- \begin{matrix}
-  a & b & c \\
-  d & e & f \\
-  g & h & i
- \end{matrix}
-$$
-
-
-How to convert equation in MathType to Latex
-[with 16 comments](https://imronuke.wordpress.com/2012/02/17/how-to-convert-equation-in-mathtype-to-latex/#comments)
-
-Hai..today I wanna convert my equation in MathType to Latex. I used to present my lab seminar using Microsoft Power Point and now I wanna write my thesis using Latex. Therefore, I have to copy my equations in Power Point into my Latex file. Fortunately, MathType has Tex translator. I will show you how to use it.
-
-1. Double click your equation then you will go to MathType
-
-2. Click Preferences –>Cut and Copy Preferences
-
-3. And choose MathML or Latex
-
-4. Copy your equation into your Latex File
-
-5. Finish
-
-$$f:U \times I \to S$$
-
-$$\forall u \in U,{\rm{ }}{i^*} = \mathop {\arg \max f(u,i)}\limits_{i \in I} $$
-
-
-docx to gfm 변환
-pandoc -f docx 변환.docx -t gfm -o 변환.md
-
-수식 추출 Regexp
-```
-\${1,2}(.*?)\${1,2}
-
-
-grep -oPh '\${1,2}.(.*?)\${1,2}' *Korean*.md | sort | uniq | sed 's/^/\n/' > [Korean]-math.md
-
-```
-
-https://gist.github.com/TT--/14260aef6c0e31fca5b37e7cb3c53020
-
-[[images/AssociationRuleMining_Class_Diagram.svg]]
-
-https://raw.githubusercontent.com/wiki/r4tings/r4tings-recommender-examples/images/AssociationRuleMining_Class_Diagram.svg?token=GHSAT0AAAAAAB6DEUQUOKLJCKIS4IRZKW4CY64V3WA
+### 지원 알고리즘 및 클래스
+- 평점 정규화
+    - **평균 중심화** (MeanCenteringNormalizer Class)
+    - **Z점수화** (ZScoreNormalizer Class)
+    - **최소-최대화** (MinMaxNormalizer Class)
+    - **소수 자릿수화** (DecimalScalingNormalizer Class)
+    - **이진 임계화** (ThresholdBinarizer Class)
+- 유사도 계산
+    - **코사인 유사도** (CosineSimilarityMeasurer Class)
+    - **피어슨 상관계수와 유사도** (PearsonSimilarityMeasurer Class)
+    - **유클리드 거리와 유사도** (EuclideanSimilarityMeasurer Class)
+    - **이진 속성과 유사도** (ExtendedJaccardSimilarityMeasurer Class)
+- **이웃 기반 협업 필터링 추천** (KNearestNeighbors Class)
+- **특잇값 분해 기반 협업 필터링 추천** (BaselineSingleValueDecomposition Class)
+- **TF-IDF 콘텐츠 기반 필터링 추천** (TermFrequencyInverseDocumentFrequency Class)
+- **연관규칙 기반 추천** (AssociationRuleMining Class)
