@@ -3,8 +3,8 @@
 북크로싱(Book-Crossing) 데이터셋은 독일 프라이부르크 대학교(University of Freiburg)의 니콜라스 지글러(Cai Nicolas Ziegler) 교수가 Book-Crossing 사이트에서
 2004년 8월에서 9월까지 4주간 수집한 데이터셋입니다.
 
-- BookCrossing 사이트 (<https://www.bookcrossing.com/>)
-- Book-Crossing Dataset (<http://www2.informatik.uni-freiburg.de/\~cziegler/BX/>)
+- [BookCrossing 사이트](https://www.bookcrossing.com/)
+- [Book-Crossing Dataset](http://www.informatik.uni-freiburg.de/~cziegler/BX/)
 
 북크로싱 데이터셋은 278,858명의 익명 사용자가 271,379권의 도서에 대하여 평가한 1부터 10 사이의 평점 1,149,780개가 포함되어 있는 다음의 3개의 파일을 포함하고 있습니다.
 
