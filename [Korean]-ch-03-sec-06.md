@@ -128,7 +128,7 @@ BinaryThresholdingTest.java
 02:	
 03:	import com.r4tings.recommender.common.ml.param.Group;
 04:	import com.r4tings.recommender.data.normalize.ThresholdBinarizer;
-05:	import com.r4tings.recommender.examples.WorkbookTest;
+05:	import com.r4tings.recommender.test.AbstractSparkTests;
 06:	import org.apache.spark.sql.Dataset;
 07:	import org.apache.spark.sql.Row;
 08:	import org.junit.jupiter.params.ParameterizedTest;
@@ -140,7 +140,7 @@ BinaryThresholdingTest.java
 14:	import static org.junit.jupiter.api.Assertions.assertEquals;
 15:	import static org.junit.jupiter.api.Assertions.assertThrows;
 16:	
-17:	public class BinaryThresholdingTest extends WorkbookTest {
+17:	public class BinaryThresholdingTest extends AbstractSparkTests {
 18:	
 19:	  @ParameterizedTest
 20:	  @CsvSource({
@@ -267,9 +267,9 @@ BinaryThresholdingTest > [1] dataset/r4tings, ratings.parquet, null, 3d, true,  
 BinaryThresholdingTest > [1] dataset/r4tings, ratings.parquet, null, 3d, true,                                               u4, i1,  1d PASSED
 
 BinaryThresholdingTest > [2] dataset/r4tings, ratings.parquet, USER, 3d, true, The requested operation is not supported. - user,   ,     STANDARD_OUT
-    [INFO ] c.r.r.examples.WorkbookTest.convert 133 source:dataset/r4tings, ratings.parquet
-    [INFO ] c.r.r.examples.WorkbookTest.convert 175 source: The requested operation is not supported. - user,   ,
-    [INFO ] c.r.r.examples.WorkbookTest.convert 188 params: [The requested operation is not supported. - user]
+    [INFO ] c.r.r.examples.AbstractSparkTests.convert 133 source:dataset/r4tings, ratings.parquet
+    [INFO ] c.r.r.examples.AbstractSparkTests.convert 175 source: The requested operation is not supported. - user,   ,
+    [INFO ] c.r.r.examples.AbstractSparkTests.convert 188 params: [The requested operation is not supported. - user]
     [INFO ] c.r.r.d.normalize.RatingNormalizer.transform 35 params:
     group: group column name:[item, user] (current: user)
     itemCol: item column name  (default: item)
@@ -295,9 +295,9 @@ BinaryThresholdingTest > [2] dataset/r4tings, ratings.parquet, USER, 3d, true, T
 BinaryThresholdingTest > [2] dataset/r4tings, ratings.parquet, USER, 3d, true, The requested operation is not supported. - user,   ,     PASSED
 
 BinaryThresholdingTest > [3] dataset/r4tings, ratings.parquet, ITEM, 3d, true, The requested operation is not supported. - item,   ,     STANDARD_OUT
-    [INFO ] c.r.r.examples.WorkbookTest.convert 133 source:dataset/r4tings, ratings.parquet
-    [INFO ] c.r.r.examples.WorkbookTest.convert 175 source: The requested operation is not supported. - item,   ,
-    [INFO ] c.r.r.examples.WorkbookTest.convert 188 params: [The requested operation is not supported. - item]
+    [INFO ] c.r.r.examples.AbstractSparkTests.convert 133 source:dataset/r4tings, ratings.parquet
+    [INFO ] c.r.r.examples.AbstractSparkTests.convert 175 source: The requested operation is not supported. - item,   ,
+    [INFO ] c.r.r.examples.AbstractSparkTests.convert 188 params: [The requested operation is not supported. - item]
     [INFO ] c.r.r.d.normalize.RatingNormalizer.transform 35 params:
     group: group column name:[item, user] (current: item)
     itemCol: item column name  (default: item)

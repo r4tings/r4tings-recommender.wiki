@@ -637,7 +637,7 @@ package com.r4tings.recommender.examples.ch08;
 import com.r4tings.recommender.model.arm.AssociationRuleMining;
 import com.r4tings.recommender.model.arm.AssociationRuleMiningParams;
 import com.r4tings.recommender.model.arm.InterestMeasure;
-import com.r4tings.recommender.examples.WorkbookTest;
+import com.r4tings.recommender.test.AbstractSparkTests;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
@@ -649,7 +649,7 @@ import static org.apache.spark.sql.functions.col;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @Slf4j
-public class AssociationRuleMiningTest extends WorkbookTest {
+public class AssociationRuleMiningTest extends AbstractSparkTests {
 
   @ParameterizedTest
   @CsvSource({

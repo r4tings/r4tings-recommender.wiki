@@ -972,7 +972,7 @@ BaselineSingleValueDecompositionTest.java
 07:	import com.r4tings.recommender.model.svd.baseline.SimpleMeanRatingBaseline;
 08:	import com.r4tings.recommender.model.svd.mf.SingleValueDecomposition;
 09:	import com.r4tings.recommender.model.svd.mf.SingleValueDecompositionModel;
-10:	import com.r4tings.recommender.workbook.WorkbookTest;
+10:	import com.r4tings.recommender.workbook.AbstractSparkTests;
 11:	import lombok.extern.slf4j.Slf4j;
 12:	import org.apache.spark.ml.Estimator;
 13:	import org.apache.spark.sql.Dataset;
@@ -985,7 +985,7 @@ BaselineSingleValueDecompositionTest.java
 20:	import static org.junit.jupiter.api.Assertions.assertEquals;
 21:	
 22:	@Slf4j
-23:	public class BaselineSingleValueDecompositionTest extends WorkbookTest {
+23:	public class BaselineSingleValueDecompositionTest extends AbstractSparkTests {
 24:	
 25:	  @ParameterizedTest
 26:	  @CsvSource({

@@ -489,7 +489,7 @@ TermFrequencyInverseDocumentFrequencyTest.java
 02:	
 03:	import com.r4tings.recommender.model.tfidf.TermFrequencyInverseDocumentFrequency;
 04:	import com.r4tings.recommender.model.tfidf.TermFrequencyInverseDocumentFrequencyParams;
-05:	import com.r4tings.recommender.workbook.WorkbookTest;
+05:	import com.r4tings.recommender.workbook.AbstractSparkTests;
 06:	import lombok.extern.slf4j.Slf4j;
 07:	import org.apache.spark.sql.Dataset;
 08:	import org.apache.spark.sql.Row;
@@ -503,7 +503,7 @@ TermFrequencyInverseDocumentFrequencyTest.java
 16:	import static org.junit.jupiter.api.Assertions.assertEquals;
 17:	
 18:	@Slf4j
-19:	public class TermFrequencyInverseDocumentFrequencyTest extends WorkbookTest {
+19:	public class TermFrequencyInverseDocumentFrequencyTest extends AbstractSparkTests {
 20:	
 21:	  @ParameterizedTest
 22:	  @CsvSource({

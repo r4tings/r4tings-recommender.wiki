@@ -304,7 +304,7 @@ MinMaxTest.java
 02:	
 03:	import com.r4tings.recommender.common.ml.param.Group;
 04:	import com.r4tings.recommender.data.normalize.MinMaxNormalizer;
-05:	import com.r4tings.recommender.examples.WorkbookTest;
+05:	import com.r4tings.recommender.test.AbstractSparkTests;
 06:	import org.apache.spark.sql.Dataset;
 07:	import org.apache.spark.sql.Row;
 08:	import org.junit.jupiter.params.ParameterizedTest;
@@ -313,7 +313,7 @@ MinMaxTest.java
 11:	import static org.apache.spark.sql.functions.col;
 12:	import static org.junit.jupiter.api.Assertions.assertEquals;
 13:	
-14:	public class MinMaxTest extends WorkbookTest {
+14:	public class MinMaxTest extends AbstractSparkTests {
 15:	
 16:	  @ParameterizedTest
 17:	  @CsvSource({
@@ -436,9 +436,9 @@ MinMaxTest > [1] dataset/r4tings, ratings.parquet, null, 1d, 5d, true, u4, i1, 3
 MinMaxTest > [1] dataset/r4tings, ratings.parquet, null, 1d, 5d, true, u4, i1, 3.2222222 PASSED
 
 MinMaxTest > [2] dataset/r4tings, ratings.parquet, USER, 1d, 5d, true, u4, i1, 3.2222222 STANDARD_OUT
-    [INFO ] c.r.r.examples.WorkbookTest.convert 133 source:dataset/r4tings, ratings.parquet
-    [INFO ] c.r.r.examples.WorkbookTest.convert 175 source: u4, i1, 3.2222222
-    [INFO ] c.r.r.examples.WorkbookTest.convert 188 params: [u4, i1, 3.2222222]
+    [INFO ] c.r.r.examples.AbstractSparkTests.convert 133 source:dataset/r4tings, ratings.parquet
+    [INFO ] c.r.r.examples.AbstractSparkTests.convert 175 source: u4, i1, 3.2222222
+    [INFO ] c.r.r.examples.AbstractSparkTests.convert 188 params: [u4, i1, 3.2222222]
     [INFO ] c.r.r.d.normalize.RatingNormalizer.transform 35 params:
     group: group column name:[item, user] (current: user)
     itemCol: item column name  (default: item)
@@ -489,9 +489,9 @@ MinMaxTest > [2] dataset/r4tings, ratings.parquet, USER, 1d, 5d, true, u4, i1, 3
 MinMaxTest > [2] dataset/r4tings, ratings.parquet, USER, 1d, 5d, true, u4, i1, 3.2222222 PASSED
 
 MinMaxTest > [3] dataset/r4tings, ratings.parquet, ITEM, 1d, 5d, true, u4, i1, 5d        STANDARD_OUT
-    [INFO ] c.r.r.examples.WorkbookTest.convert 133 source:dataset/r4tings, ratings.parquet
-    [INFO ] c.r.r.examples.WorkbookTest.convert 175 source: u4, i1, 5d
-    [INFO ] c.r.r.examples.WorkbookTest.convert 188 params: [u4, i1, 5d]
+    [INFO ] c.r.r.examples.AbstractSparkTests.convert 133 source:dataset/r4tings, ratings.parquet
+    [INFO ] c.r.r.examples.AbstractSparkTests.convert 175 source: u4, i1, 5d
+    [INFO ] c.r.r.examples.AbstractSparkTests.convert 188 params: [u4, i1, 5d]
     [INFO ] c.r.r.d.normalize.RatingNormalizer.transform 35 params:
     group: group column name:[item, user] (current: item)
     itemCol: item column name  (default: item)

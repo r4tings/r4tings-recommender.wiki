@@ -146,7 +146,7 @@ DatasetPrepareTest.java
 05:	⋮
 06:	
 07:	@Slf4j
-08:	public class DatasetPrepareTest extends WorkbookTest {
+08:	public class DatasetPrepareTest extends AbstractSparkTests {
 09:	
 10:	⋮
 11:	- 생략 - 
@@ -250,7 +250,7 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 27:	DatasetPrepareTest > [1] dataset/r4tings/items.csv, false PASSED
 28:	
 29:	DatasetPrepareTest > [2] dataset/r4tings/ratings.csv, false STANDARD_OUT
-30:	    [INFO ] c.r.r.workbook.WorkbookTest.setUp 59 [2] dataset/r4tings/ratings.csv, false
+30:	    [INFO ] c.r.r.workbook.AbstractSparkTests.setUp 59 [2] dataset/r4tings/ratings.csv, false
 31:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.r4tingsLoadAndSave 131 count: 30
 32:	    root
 33:	     |-- user: string (nullable = true)
@@ -288,7 +288,7 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 65:	DatasetPrepareTest > [2] dataset/r4tings/ratings.csv, false PASSED
 66:	
 67:	DatasetPrepareTest > [3] dataset/r4tings/keywords.csv, false STANDARD_OUT
-68:	    [INFO ] c.r.r.workbook.WorkbookTest.setUp 59 [3] dataset/r4tings/keywords.csv, false
+68:	    [INFO ] c.r.r.workbook.AbstractSparkTests.setUp 59 [3] dataset/r4tings/keywords.csv, false
 69:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.r4tingsLoadAndSave 131 count: 30
 70:	    root
 71:	     |-- user: string (nullable = true)

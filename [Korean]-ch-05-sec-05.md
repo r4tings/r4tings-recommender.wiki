@@ -169,7 +169,7 @@ KNearestNeighborsTest.java
 06:	import com.r4tings.recommender.model.knn.KNearestNeighborsParams;
 07:	import com.r4tings.recommender.model.knn.WeightedAverage;
 08:	import com.r4tings.recommender.model.measures.similarity.RatingSimilarityMeasurer;
-09:	import com.r4tings.recommender.workbook.WorkbookTest;
+09:	import com.r4tings.recommender.workbook.AbstractSparkTests;
 10:	import lombok.extern.slf4j.Slf4j;
 11:	import org.apache.spark.sql.Dataset;
 12:	import org.apache.spark.sql.Row;
@@ -181,7 +181,7 @@ KNearestNeighborsTest.java
 18:	import static org.junit.jupiter.api.Assertions.assertEquals;
 19:	
 20:	@Slf4j
-21:	public class KNearestNeighborsTest extends WorkbookTest {
+21:	public class KNearestNeighborsTest extends AbstractSparkTests {
 22:	
 23:	  @ParameterizedTest
 24:	  @CsvSource({

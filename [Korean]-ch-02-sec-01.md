@@ -104,7 +104,7 @@ DatasetPrepareTest.java
 ```java
 01:	package com.r4tings.recommender.examples.ch02;
 02:	
-03:	import com.r4tings.recommender.examples.WorkbookTest;
+03:	import com.r4tings.recommender.test.AbstractSparkTests;
 04:	import lombok.extern.slf4j.Slf4j;
 05:	import net.lingala.zip4j.ZipFile;
 06:	import org.apache.commons.io.FileUtils;
@@ -128,7 +128,7 @@ DatasetPrepareTest.java
 24:	import static org.junit.jupiter.api.Assertions.assertTrue;
 25:	
 26:	@Slf4j
-27:	public class DatasetPrepareTest extends WorkbookTest {
+27:	public class DatasetPrepareTest extends AbstractSparkTests {
 28:	
 29:	// @Disabled
 30:	  @ParameterizedTest

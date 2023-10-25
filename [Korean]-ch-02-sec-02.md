@@ -129,7 +129,7 @@ DatasetPrepareTest**.java**
 05:	⋮
 06:	
 07:	@Slf4j
-08:	public class DatasetPrepareTest extends WorkbookTest {
+08:	public class DatasetPrepareTest extends AbstractSparkTests {
 09:	
 10:	⋮
 11:	- 생략 - 
@@ -246,7 +246,7 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 39:	DatasetPrepareTest > [1] dataset/MovieLens/ml-latest/movies.csv, false PASSED
 40:	
 41:	DatasetPrepareTest > [2] dataset/MovieLens/ml-latest/ratings.csv, false STANDARD_OUT
-42:	    [INFO ] c.r.r.workbook.WorkbookTest.setUp 59 [2] dataset/MovieLens/ml-latest/ratings.csv, false
+42:	    [INFO ] c.r.r.workbook.AbstractSparkTests.setUp 59 [2] dataset/MovieLens/ml-latest/ratings.csv, false
 43:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.movieLensDataset 99 count: 27753444
 44:	    root
 45:	     |-- userId: integer (nullable = true)
@@ -284,7 +284,7 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 77:	DatasetPrepareTest > [2] dataset/MovieLens/ml-latest/ratings.csv, false PASSED
 78:	
 79:	DatasetPrepareTest > [3] dataset/MovieLens/ml-latest/tags.csv, false STANDARD_OUT
-80:	    [INFO ] c.r.r.workbook.WorkbookTest.setUp 59 [3] dataset/MovieLens/ml-latest/tags.csv, false
+80:	    [INFO ] c.r.r.workbook.AbstractSparkTests.setUp 59 [3] dataset/MovieLens/ml-latest/tags.csv, false
 81:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.movieLensDataset 99 count: 1108997
 82:	    root
 83:	     |-- userId: integer (nullable = true)
