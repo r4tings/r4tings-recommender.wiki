@@ -117,9 +117,9 @@ userId,movieId,tag,timestamp
 
 **2.2.2.1 예제 코드 살펴보기**
 
-여기에서는 데이터 파일을 읽어 들여 확인하기 위해 JUnit으로 작성된 예제 클래스의 소스 코드를 살펴봅니다. 다음은 예제 데이터셋을 확인하기 위한 DatasetLoadTest 테스트 클래스의 movieLensLoadAndSave 테스트 메서드입니다.
+여기에서는 데이터 파일을 읽어 들여 확인하기 위해 JUnit으로 작성된 예제 클래스의 소스 코드를 살펴봅니다. 다음은 예제 데이터셋을 확인하기 위한 DatasetPrepareTest 테스트 클래스의 movieLensDataset 테스트 메서드입니다.
 
-DatasetLoadTest**.java**
+DatasetPrepareTest**.java**
 
 ```java
 01:	package  com.r4tings.recommender.examples.ch02;
@@ -129,7 +129,7 @@ DatasetLoadTest**.java**
 05:	⋮
 06:	
 07:	@Slf4j
-08:	public class DatasetLoadTest extends WorkbookTest {
+08:	public class DatasetPrepareTest extends WorkbookTest {
 09:	
 10:	⋮
 11:	- 생략 - 
@@ -141,7 +141,7 @@ DatasetLoadTest**.java**
 17:	    "dataset/MovieLens/ml-latest/ratings.csv, true",
 18:	    "dataset/MovieLens/ml-latest/tags.csv   , true",
 19:	  })
-20:	  public void movieLensLoadAndSave(String csvPath, Boolean parquetSave) {
+20:	  public void movieLensDataset(String csvPath, Boolean parquetSave) {
 21:	
 22:	    Map<String, String> options =
 23:	        Stream.of(
@@ -174,10 +174,10 @@ DatasetLoadTest**.java**
 
 **2.2.2.2 실행 결과 확인하기**
 
-여기에서는 앞서 살펴본 테스트 클래스인 DatasetLoadTest 클래스의 테스트 메서드인 movieLensLoadAndSave 실행 결과를 살펴봅니다. 다음과 같이 명령 줄 인터페이스(CLI, Command line interface)에서 빌드 도구인 Gradle Wrapper로 DatasetLoadTest 클래스의 테스트 메서드인 movieLensLoadAndSave를 실행해 봅니다.
+여기에서는 앞서 살펴본 테스트 클래스인 DatasetPrepareTest 클래스의 테스트 메서드인 movieLensDataset 실행 결과를 살펴봅니다. 다음과 같이 명령 줄 인터페이스(CLI, Command line interface)에서 빌드 도구인 Gradle Wrapper로 DatasetPrepareTest 클래스의 테스트 메서드인 movieLensDataset를 실행해 봅니다.
 
 ```
-C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4tings.recommender.examples.ch02.DatasetLoadTest.movieLensLoadAndSave
+C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.movieLensDataset
 ```
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
@@ -205,12 +205,12 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 예제 코드를 실행 후 출력된 결과 중 주요 부분은 다음과 같습니다.
 
 ```
-01:	C:\GitHub\r4tings-workbook>gradlew clean test --tests com.r4tings.recommender.workbook.ch02.DatasetLoadTest.movieLensLoadAndSave
+01:	C:\GitHub\r4tings-workbook>gradlew clean test --tests com.r4tings.recommender.workbook.ch02.DatasetPrepareTest.movieLensDataset
 02:	⋮
 03:	- 생략 - 
 04:	⋮
-05:	DatasetLoadTest > [1] dataset/MovieLens/ml-latest/movies.csv, false STANDARD_OUT
-06:	    [INFO ] c.r.r.workbook.ch02.DatasetLoadTest.movieLensLoadAndSave 99 count: 58098
+05:	DatasetPrepareTest > [1] dataset/MovieLens/ml-latest/movies.csv, false STANDARD_OUT
+06:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.movieLensDataset 99 count: 58098
 07:	    root
 08:	     |-- movieId: integer (nullable = true)
 09:	     |-- title: string (nullable = true)
@@ -243,11 +243,11 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 36:	    only showing top 20 rows
 37:	
 38:	
-39:	DatasetLoadTest > [1] dataset/MovieLens/ml-latest/movies.csv, false PASSED
+39:	DatasetPrepareTest > [1] dataset/MovieLens/ml-latest/movies.csv, false PASSED
 40:	
-41:	DatasetLoadTest > [2] dataset/MovieLens/ml-latest/ratings.csv, false STANDARD_OUT
+41:	DatasetPrepareTest > [2] dataset/MovieLens/ml-latest/ratings.csv, false STANDARD_OUT
 42:	    [INFO ] c.r.r.workbook.WorkbookTest.setUp 59 [2] dataset/MovieLens/ml-latest/ratings.csv, false
-43:	    [INFO ] c.r.r.workbook.ch02.DatasetLoadTest.movieLensLoadAndSave 99 count: 27753444
+43:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.movieLensDataset 99 count: 27753444
 44:	    root
 45:	     |-- userId: integer (nullable = true)
 46:	     |-- movieId: integer (nullable = true)
@@ -281,11 +281,11 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 74:	    only showing top 20 rows
 75:	
 76:	
-77:	DatasetLoadTest > [2] dataset/MovieLens/ml-latest/ratings.csv, false PASSED
+77:	DatasetPrepareTest > [2] dataset/MovieLens/ml-latest/ratings.csv, false PASSED
 78:	
-79:	DatasetLoadTest > [3] dataset/MovieLens/ml-latest/tags.csv, false STANDARD_OUT
+79:	DatasetPrepareTest > [3] dataset/MovieLens/ml-latest/tags.csv, false STANDARD_OUT
 80:	    [INFO ] c.r.r.workbook.WorkbookTest.setUp 59 [3] dataset/MovieLens/ml-latest/tags.csv, false
-81:	    [INFO ] c.r.r.workbook.ch02.DatasetLoadTest.movieLensLoadAndSave 99 count: 1108997
+81:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.movieLensDataset 99 count: 1108997
 82:	    root
 83:	     |-- userId: integer (nullable = true)
 84:	     |-- movieId: integer (nullable = true)
@@ -319,7 +319,7 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 112:	    only showing top 20 rows
 113:	
 114:	
-115:	DatasetLoadTest > [3] dataset/MovieLens/ml-latest/tags.csv, false PASSED
+115:	DatasetPrepareTest > [3] dataset/MovieLens/ml-latest/tags.csv, false PASSED
 116:	⋮
 117:	- 생략 - 
 118:	⋮
@@ -331,7 +331,7 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 
 다음은 R 패키지를 이용하여 데이터 파일을 읽어 들여 확인하기 위해 작성된 R 스크립트입니다.
 
-DatasetLoadTest.R
+DatasetPrepareTest.R
 
 ```r
 01:	⋮

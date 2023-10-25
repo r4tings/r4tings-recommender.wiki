@@ -97,9 +97,9 @@ Semicolon)로 각 속성을 구분하고 있으며 식별자인 사용자ID(User
 
 **2.1.2.1 예제 코드 살펴보기**
 
-여기에서는 데이터 파일을 읽어 들여 확인하기 위해 JUnit으로 작성된 예제 클래스의 소스 코드를 살펴봅니다. 다음은 DatasetLoadTest 테스트 클래스의 북크로싱 데이터셋과 무비 렌즈 데이터셋을 내려받고 압축을 해제하기 위한 executeOnlyOnce와 북크로싱 데이터셋을 확인하기 위한 bookCrossingLoadAndSave 테스트 메서드입니다.
+여기에서는 데이터 파일을 읽어 들여 확인하기 위해 JUnit으로 작성된 예제 클래스의 소스 코드를 살펴봅니다. 다음은 DatasetPrepareTest 테스트 클래스의 북크로싱 데이터셋과 무비 렌즈 데이터셋을 내려받고 압축을 해제하기 위한 downloadPublicDatasets와 북크로싱 데이터셋을 확인하기 위한 bookCrossingDataset 테스트 메서드입니다.
 
-DatasetLoadTest.java
+DatasetPrepareTest.java
 
 ```java
 01:	package com.r4tings.recommender.examples.ch02;
@@ -128,7 +128,7 @@ DatasetLoadTest.java
 24:	import static org.junit.jupiter.api.Assertions.assertTrue;
 25:	
 26:	@Slf4j
-27:	public class DatasetLoadTest extends WorkbookTest {
+27:	public class DatasetPrepareTest extends WorkbookTest {
 28:	
 29:	// @Disabled
 30:	  @ParameterizedTest
@@ -136,7 +136,7 @@ DatasetLoadTest.java
 32:	    "http://www2.informatik.uni-freiburg.de/~cziegler/BX/BX-CSV-Dump.zip, /dataset/Book-Crossing/, BX-CSV-Dump.zip",
 33:	    "https://files.grouplens.org/datasets/movielens/ml-latest.zip       , /dataset/MovieLens/    , ml-latest.zip  ",
 34:	  })
-35:	  public void executeOnlyOnce(String source, String datasetPath, String downloadFile)
+35:	  public void downloadPublicDatasets(String source, String datasetPath, String downloadFile)
 36:	      throws IOException {
 37:	
 38:	    String destinationPath = System.getProperty("user.dir") + datasetPath;
@@ -155,7 +155,7 @@ DatasetLoadTest.java
 51:	    "dataset/Book-Crossing/BX-Books.csv       , true",
 52:	    "dataset/Book-Crossing/BX-Book-Ratings.csv, true",
 53:	  })
-54:	  public void bookCrossingLoadAndSave(String csvPath, Boolean parquetSave) {
+54:	  public void bookCrossingDataset(String csvPath, Boolean parquetSave) {
 55:	
 56:	    Map<String, String> options =
 57:	        Stream.of(
@@ -188,24 +188,24 @@ DatasetLoadTest.java
 84:	
 ```
 
-소스 코드에서 볼 수 있듯이 대부분의 코드는 테스트를 처리하기 위한 것으로 기본 흐름은 매우 단순합니다. executeOnlyOnce 테스트 메서드는 ❶ 데이터셋을 내려받고 압축 해제를 한 번만 실행할 예정으로 실행 후에는 \@Disabled 어노테이션을 주석 처리할 것입니다(29행). 먼저 ❷ 매개변수를 바꿔가면서 실행하고 결과를 확인하기 위한 CSV 형식의 인자 목록을 설정합니다(31\~34행). ❸ URL을 통해 내려받은 파일을 비교 확인합니다(42\~43행). ❹ 내려받은 파일의 압축을 해제합니다.
+소스 코드에서 볼 수 있듯이 대부분의 코드는 테스트를 처리하기 위한 것으로 기본 흐름은 매우 단순합니다. downloadPublicDatasets 테스트 메서드는 ❶ 데이터셋을 내려받고 압축 해제를 한 번만 실행할 예정으로 실행 후에는 \@Disabled 어노테이션을 주석 처리할 것입니다(29행). 먼저 ❷ 매개변수를 바꿔가면서 실행하고 결과를 확인하기 위한 CSV 형식의 인자 목록을 설정합니다(31\~34행). ❸ URL을 통해 내려받은 파일을 비교 확인합니다(42\~43행). ❹ 내려받은 파일의 압축을 해제합니다.
 
-bookCrossingLoadAndSave 테스트 메서드는 먼저 ❺ 매개변수를 바꿔가면서 실행하고 결과를 확인하기 위한 CSV 형식의 인자 목록을 설정합니다(10\~14행). 반복 실행되는
+bookCrossingDataset 테스트 메서드는 먼저 ❺ 매개변수를 바꿔가면서 실행하고 결과를 확인하기 위한 CSV 형식의 인자 목록을 설정합니다(10\~14행). 반복 실행되는
 r4tingsLoadAndSave 메서드에서는 테스트 인자들을 매개변수로 받습니다. 다음으로 ❻ CSV 형식의 파일을 읽어 들이기 위한 옵션을 설정하고(17\~23행) ❼ Dataset\<Row\> 유형으로 CSV 파일을 읽어 들입니다(65행).
 
 다음으로 ❽ 읽어 들인 Dataset의 기본 정보들을 출력합니다(67\~69행). ❾ parquetSave 매개변수가 true인 경우 읽어 들인 데이터를 Parquet 파일로 저장합니다(73행). 마지막으로 ❿ CSV 파일을 읽어 들인 Dataset과 저장된 Parquet 파일을 읽어 들인 Dataset의 차집합한 결과의 수가 0인지 비교 확인합니다(75행).
 
 **2.1.2.2 실행 결과 확인하기**
 
-여기에서는 앞서 살펴본 테스트 클래스인 DatasetLoadTest 클래스의 테스트 메서드인 executeOnlyOnce과 bookCrossingLoadAndSave의 실행 결과를 각각 살펴봅니다.
+여기에서는 앞서 살펴본 테스트 클래스인 DatasetPrepareTest 클래스의 테스트 메서드인 downloadPublicDatasets과 bookCrossingDataset의 실행 결과를 각각 살펴봅니다.
 
-executeOnlyOnce *테스트 메서드*
+downloadPublicDatasets *테스트 메서드*
 
-다음과 같이 명령 줄 인터페이스(CLI, Command line interface)에서 빌드 도구인 Gradle Wrapper로 DatasetLoadTest 클래스의 테스트 메서드인 executeOnlyOnce를
+다음과 같이 명령 줄 인터페이스(CLI, Command line interface)에서 빌드 도구인 Gradle Wrapper로 DatasetPrepareTest 클래스의 테스트 메서드인 downloadPublicDatasets를
 실행해 봅니다.
 
 ```
-C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.recommender.examples.ch02.DatasetLoadTest.executeOnlyOnce
+C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.downloadPublicDatasets
 ```
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
@@ -232,13 +232,13 @@ C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.re
 예제 코드를 실행 후 출력된 결과 중 주요 부분은 다음과 같습니다.
 
 ```
-C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.recommender.examples.ch02.DatasetLoadTest.executeOnlyOnce
+C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.downloadPublicDatasets
 ⋮
 - 생략 - 
 ⋮
-DatasetLoadTest > [1] http://www2.informatik.uni-freiburg.de/~cziegler/BX/BX-CSV-Dump.zip, /dataset/Book-Crossing/, BX-CSV-Dump.zip PASSED
+DatasetPrepareTest > [1] http://www2.informatik.uni-freiburg.de/~cziegler/BX/BX-CSV-Dump.zip, /dataset/Book-Crossing/, BX-CSV-Dump.zip PASSED
 
-DatasetLoadTest > [2] https://files.grouplens.org/datasets/movielens/ml-latest.zip, /dataset/MovieLens/, ml-latest.zip PASSED 
+DatasetPrepareTest > [2] https://files.grouplens.org/datasets/movielens/ml-latest.zip, /dataset/MovieLens/, ml-latest.zip PASSED 
 ⋮
 - 생략 - 
 ⋮
@@ -246,13 +246,13 @@ DatasetLoadTest > [2] https://files.grouplens.org/datasets/movielens/ml-latest.z
 
 이 실행 결과에서 볼 수 있듯이 설정한 테스트 인자 목록에 따라 예상대로 테스트 케이스가 성공적으로 종료(PASSED)되었음을 확인할 수 있습니다.
 
-bookCrossingLoadAndSave*테스트 메서드*
+bookCrossingDataset*테스트 메서드*
 
-다음과 같이 명령 줄 인터페이스(CLI, Command line interface)에서 빌드 도구인 Gradle Wrapper로 DatasetLoadTest 클래스의 테스트 메서드인
-bookCrossingLoadAndSave를 실행해 봅니다.
+다음과 같이 명령 줄 인터페이스(CLI, Command line interface)에서 빌드 도구인 Gradle Wrapper로 DatasetPrepareTest 클래스의 테스트 메서드인
+bookCrossingDataset를 실행해 봅니다.
 
 ```
-C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.recommender.examples.ch02.DatasetLoadTest.bookCrossingLoadAndSave
+C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.bookCrossingDataset
 ```
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
@@ -278,12 +278,12 @@ C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.re
 예제 코드를 실행 후 출력된 결과 중 주요 부분은 다음과 같습니다.
 
 ```
-01:	C:\GitHub\r4tings-workbook>gradlew clean test --tests com.r4tings.recommender.workbook.ch02.DatasetLoadTest.bookCrossingLoadAndSave
+01:	C:\GitHub\r4tings-workbook>gradlew clean test --tests com.r4tings.recommender.workbook.ch02.DatasetPrepareTest.bookCrossingDataset
 02:	⋮
 03:	- 생략 - 
 04:	⋮
-05:	DatasetLoadTest > [1] dataset/Book-Crossing/BX-Books.csv, false STANDARD_OUT
-06:	    [INFO ] c.r.r.workbook.ch02.DatasetLoadTest.bookCrossingLoadAndSave 67 count: 271379
+05:	DatasetPrepareTest > [1] dataset/Book-Crossing/BX-Books.csv, false STANDARD_OUT
+06:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.bookCrossingDataset 67 count: 271379
 07:	    root
 08:	     |-- ISBN: string (nullable = true)
 09:	     |-- Book-Title: string (nullable = true)
@@ -321,10 +321,10 @@ C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.re
 41:	    only showing top 20 rows
 42:	
 43:	
-44:	DatasetLoadTest > [1] dataset/Book-Crossing/BX-Books.csv, false PASSED
+44:	DatasetPrepareTest > [1] dataset/Book-Crossing/BX-Books.csv, false PASSED
 45:	
-46:	DatasetLoadTest > [2] dataset/Book-Crossing/BX-Book-Ratings.csv, false STANDARD_OUT
-47:	    [INFO ] c.r.r.workbook.ch02.DatasetLoadTest.bookCrossingLoadAndSave 67 count: 1149780
+46:	DatasetPrepareTest > [2] dataset/Book-Crossing/BX-Book-Ratings.csv, false STANDARD_OUT
+47:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.bookCrossingDataset 67 count: 1149780
 48:	    root
 49:	     |-- User-ID: integer (nullable = true)
 50:	     |-- ISBN: string (nullable = true)
@@ -357,7 +357,7 @@ C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.re
 77:	    only showing top 20 rows
 78:	
 79:	
-80:	DatasetLoadTest > [2] dataset/Book-Crossing/BX-Book-Ratings.csv, false PASSED 
+80:	DatasetPrepareTest > [2] dataset/Book-Crossing/BX-Book-Ratings.csv, false PASSED 
 81:	⋮
 82:	- 생략 - 
 83:	⋮

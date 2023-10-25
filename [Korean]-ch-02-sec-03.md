@@ -134,9 +134,9 @@ user, item,     keyword,  timestamp
 
 **2.3.2.1 예제 코드 살펴보기**
 
-여기에서는 데이터 파일을 읽어 들여 확인하기 위해 JUnit으로 작성된 예제 클래스의 소스 코드를 살펴봅니다. 다음은 예제 데이터셋을 확인하기 위한 DatasetLoadTest 테스트 클래스의 r4tingsLoadAndSave 테스트 메서드입니다.
+여기에서는 데이터 파일을 읽어 들여 확인하기 위해 JUnit으로 작성된 예제 클래스의 소스 코드를 살펴봅니다. 다음은 예제 데이터셋을 확인하기 위한 DatasetPrepareTest 테스트 클래스의 r4tingsLoadAndSave 테스트 메서드입니다.
 
-DatasetLoadTest.java
+DatasetPrepareTest.java
 
 ```java
 01:	package com.r4tings.recommender.examples.ch02;
@@ -146,7 +146,7 @@ DatasetLoadTest.java
 05:	⋮
 06:	
 07:	@Slf4j
-08:	public class DatasetLoadTest extends WorkbookTest {
+08:	public class DatasetPrepareTest extends WorkbookTest {
 09:	
 10:	⋮
 11:	- 생략 - 
@@ -191,10 +191,10 @@ DatasetLoadTest.java
 
 **2.3.2.2 실행 결과 확인하기**
 
-여기에서는 앞서 살펴본 테스트 클래스인 DatasetLoadTest 클래스의 테스트 메서드인 r4tingsLoadAndSave 실행 결과를 살펴봅니다. 다음과 같이 명령 줄 인터페이스(CLI, Command line interface)에서 빌드 도구인 Gradle Wrapper로 DatasetLoadTest 클래스의 테스트 메서드인 r4tingsLoadAndSave를 실행해 봅니다.
+여기에서는 앞서 살펴본 테스트 클래스인 DatasetPrepareTest 클래스의 테스트 메서드인 r4tingsLoadAndSave 실행 결과를 살펴봅니다. 다음과 같이 명령 줄 인터페이스(CLI, Command line interface)에서 빌드 도구인 Gradle Wrapper로 DatasetPrepareTest 클래스의 테스트 메서드인 r4tingsLoadAndSave를 실행해 봅니다.
 
 ```
-C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4tings.recommender.examples.ch02.DatasetLoadTest.r4tingsLoadAndSave
+C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.r4tingsLoadAndSave
 ```
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
@@ -221,12 +221,12 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 예제 코드를 실행 후 출력된 결과 중 주요 부분은 다음과 같습니다.
 
 ```
-01:	C:\GitHub\r4tings-workbook>gradlew clean test --tests com.r4tings.recommender.workbook.ch02.DatasetLoadTest.r4tingsLoadAndSave
+01:	C:\GitHub\r4tings-workbook>gradlew clean test --tests com.r4tings.recommender.workbook.ch02.DatasetPrepareTest.r4tingsLoadAndSave
 02:	⋮
 03:	- 생략 - 
 04:	⋮
-05:	DatasetLoadTest > [1] dataset/r4tings/items.csv, false STANDARD_OUT
-06:	    [INFO ] c.r.r.workbook.ch02.DatasetLoadTest.r4tingsLoadAndSave 131 count: 10
+05:	DatasetPrepareTest > [1] dataset/r4tings/items.csv, false STANDARD_OUT
+06:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.r4tingsLoadAndSave 131 count: 10
 07:	    root
 08:	     |-- item: string (nullable = true)
 09:	     |-- label: string (nullable = true)
@@ -247,11 +247,11 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 24:	    +----+------+
 25:	
 26:	
-27:	DatasetLoadTest > [1] dataset/r4tings/items.csv, false PASSED
+27:	DatasetPrepareTest > [1] dataset/r4tings/items.csv, false PASSED
 28:	
-29:	DatasetLoadTest > [2] dataset/r4tings/ratings.csv, false STANDARD_OUT
+29:	DatasetPrepareTest > [2] dataset/r4tings/ratings.csv, false STANDARD_OUT
 30:	    [INFO ] c.r.r.workbook.WorkbookTest.setUp 59 [2] dataset/r4tings/ratings.csv, false
-31:	    [INFO ] c.r.r.workbook.ch02.DatasetLoadTest.r4tingsLoadAndSave 131 count: 30
+31:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.r4tingsLoadAndSave 131 count: 30
 32:	    root
 33:	     |-- user: string (nullable = true)
 34:	     |-- item: string (nullable = true)
@@ -285,11 +285,11 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 62:	    only showing top 20 rows
 63:	
 64:	
-65:	DatasetLoadTest > [2] dataset/r4tings/ratings.csv, false PASSED
+65:	DatasetPrepareTest > [2] dataset/r4tings/ratings.csv, false PASSED
 66:	
-67:	DatasetLoadTest > [3] dataset/r4tings/keywords.csv, false STANDARD_OUT
+67:	DatasetPrepareTest > [3] dataset/r4tings/keywords.csv, false STANDARD_OUT
 68:	    [INFO ] c.r.r.workbook.WorkbookTest.setUp 59 [3] dataset/r4tings/keywords.csv, false
-69:	    [INFO ] c.r.r.workbook.ch02.DatasetLoadTest.r4tingsLoadAndSave 131 count: 30
+69:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.r4tingsLoadAndSave 131 count: 30
 70:	    root
 71:	     |-- user: string (nullable = true)
 72:	     |-- item: string (nullable = true)
@@ -323,7 +323,7 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 100:	    only showing top 20 rows
 101:	
 102:	
-103:	DatasetLoadTest > [3] dataset/r4tings/keywords.csv, false PASSED
+103:	DatasetPrepareTest > [3] dataset/r4tings/keywords.csv, false PASSED
 104:	⋮
 105:	- 생략 - 
 106:	⋮
@@ -335,7 +335,7 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 
 다음은 R 패키지를 이용하여 데이터 파일을 읽어들여 확인하기 위해 작성된 R 스크립트입니다.
 
-**DatasetLoadTest.R**
+**DatasetPrepareTest.R**
 
 ```r
 01:	⋮
