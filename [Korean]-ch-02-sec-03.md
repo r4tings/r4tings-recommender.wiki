@@ -134,7 +134,7 @@ user, item,     keyword,  timestamp
 
 **2.3.2.1 예제 코드 살펴보기**
 
-여기에서는 데이터 파일을 읽어 들여 확인하기 위해 JUnit으로 작성된 예제 클래스의 소스 코드를 살펴봅니다. 다음은 예제 데이터셋을 확인하기 위한 DatasetPrepareTest 테스트 클래스의 r4tingsLoadAndSave 테스트 메서드입니다.
+여기에서는 데이터 파일을 읽어 들여 확인하기 위해 JUnit으로 작성된 예제 클래스의 소스 코드를 살펴봅니다. 다음은 예제 데이터셋을 확인하기 위한 DatasetPrepareTest 테스트 클래스의 r4tingsDataset 테스트 메서드입니다.
 
 DatasetPrepareTest.java
 
@@ -158,7 +158,7 @@ DatasetPrepareTest.java
 17:	    "dataset/r4tings/ratings.csv , true",
 18:	    "dataset/r4tings/keywords.csv, true",
 19:	  })
-20:	  public void r4tingsLoadAndSave(String csvPath, Boolean parquetSave) {
+20:	  public void r4tingsDataset(String csvPath, Boolean parquetSave) {
 21:	
 22:	    Map<String, String> options =
 23:	        Stream.of(
@@ -185,16 +185,16 @@ DatasetPrepareTest.java
 44:	}
 ```
 
-소스 코드에서 볼 수 있듯이 대부분 코드는 테스트를 처리하기 위한 것으로 기본 흐름은 매우 단순합니다. 먼저 ❶ 매개변수를 바꿔가면서 실행하고 결과를 확인하기 위한 CSV 형식의 인자 목록을 설정합니다(10\~14행). 반복 실행되는 r4tingsLoadAndSave 메서드에서는 테스트 인자들을 매개변수로 받습니다. 다음으로 ❷ CSV 형식의 파일을 읽어 들이기 위한 옵션을 설정하고(17\~23행) ❸ Dataset\<Row\> 유형으로 CSV 파일을 읽어 들입니다(25행).
+소스 코드에서 볼 수 있듯이 대부분 코드는 테스트를 처리하기 위한 것으로 기본 흐름은 매우 단순합니다. 먼저 ❶ 매개변수를 바꿔가면서 실행하고 결과를 확인하기 위한 CSV 형식의 인자 목록을 설정합니다(10\~14행). 반복 실행되는 r4tingsDataset 메서드에서는 테스트 인자들을 매개변수로 받습니다. 다음으로 ❷ CSV 형식의 파일을 읽어 들이기 위한 옵션을 설정하고(17\~23행) ❸ Dataset\<Row\> 유형으로 CSV 파일을 읽어 들입니다(25행).
 
 다음으로 ❹ 읽어 들인 Dataset의 기본 정보들을 출력합니다(27\~29행) ❺ parquetSave 매개변수가 true인 경우 읽어 들인 데이터를 Parquet 파일로 저장합니다(33행). 마지막으로 ❻ CSV 파일을 읽어 들인 Dataset과 저장된 Parquet 파일을 읽어 들인 Dataset의 차집합한 결과의 수가 0인지 비교 확인합니다(35행).
 
 **2.3.2.2 실행 결과 확인하기**
 
-여기에서는 앞서 살펴본 테스트 클래스인 DatasetPrepareTest 클래스의 테스트 메서드인 r4tingsLoadAndSave 실행 결과를 살펴봅니다. 다음과 같이 명령 줄 인터페이스(CLI, Command line interface)에서 빌드 도구인 Gradle Wrapper로 DatasetPrepareTest 클래스의 테스트 메서드인 r4tingsLoadAndSave를 실행해 봅니다.
+여기에서는 앞서 살펴본 테스트 클래스인 DatasetPrepareTest 클래스의 테스트 메서드인 r4tingsDataset 실행 결과를 살펴봅니다. 다음과 같이 명령 줄 인터페이스(CLI, Command line interface)에서 빌드 도구인 Gradle Wrapper로 DatasetPrepareTest 클래스의 테스트 메서드인 r4tingsDataset를 실행해 봅니다.
 
 ```
-C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.r4tingsLoadAndSave
+C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.r4tingsDataset
 ```
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
@@ -221,12 +221,12 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 예제 코드를 실행 후 출력된 결과 중 주요 부분은 다음과 같습니다.
 
 ```
-01:	C:\GitHub\r4tings-workbook>gradlew clean test --tests com.r4tings.recommender.workbook.ch02.DatasetPrepareTest.r4tingsLoadAndSave
+01:	C:\GitHub\r4tings-workbook>gradlew clean test --tests com.r4tings.recommender.workbook.ch02.DatasetPrepareTest.r4tingsDataset
 02:	⋮
 03:	- 생략 - 
 04:	⋮
 05:	DatasetPrepareTest > [1] dataset/r4tings/items.csv, false STANDARD_OUT
-06:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.r4tingsLoadAndSave 131 count: 10
+06:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.r4tingsDataset 131 count: 10
 07:	    root
 08:	     |-- item: string (nullable = true)
 09:	     |-- label: string (nullable = true)
@@ -251,7 +251,7 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 28:	
 29:	DatasetPrepareTest > [2] dataset/r4tings/ratings.csv, false STANDARD_OUT
 30:	    [INFO ] c.r.r.workbook.AbstractSparkTests.setUp 59 [2] dataset/r4tings/ratings.csv, false
-31:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.r4tingsLoadAndSave 131 count: 30
+31:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.r4tingsDataset 131 count: 30
 32:	    root
 33:	     |-- user: string (nullable = true)
 34:	     |-- item: string (nullable = true)
@@ -289,7 +289,7 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 66:	
 67:	DatasetPrepareTest > [3] dataset/r4tings/keywords.csv, false STANDARD_OUT
 68:	    [INFO ] c.r.r.workbook.AbstractSparkTests.setUp 59 [3] dataset/r4tings/keywords.csv, false
-69:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.r4tingsLoadAndSave 131 count: 30
+69:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.r4tingsDataset 131 count: 30
 70:	    root
 71:	     |-- user: string (nullable = true)
 72:	     |-- item: string (nullable = true)
