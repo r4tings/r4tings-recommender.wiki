@@ -354,7 +354,7 @@ tasks.withType<Test> {
 
 
 ```
-C:\Users\user\Documents\r4tings-workbook>gradlew clean :test --tests "com.r4tings.recommender.examples.ch03.MeanCenteringTest.meanCenteringNormalize"
+C:/r4tings/r4tings-recommender>gradlew clean :test --tests "com.r4tings.recommender.examples.ch03.MeanCenteringTest.meanCenteringNormalize"
 ⋮
 - 생략 - 
 ⋮
@@ -522,8 +522,8 @@ MeanCenteringTest.R
 01:	if (!require('data.table')) install.packages('data.table'); library('data.table')
 02:	if (!require('recommenderlab')) install.packages('recommenderlab'); library('recommenderlab')
 03:	
-04:	filePath <- file.path("C:/Users/user/Documents/r4tings-workbook/dataset")
-05:	# filePath <- file.path("C:/GitHub/r4tings-workbook/dataset")
+04:	filePath <- file.path("C:/r4tings/r4tings-recommender/dataset")
+05:	# filePath <- file.path("C:/r4tings/r4tings-recommender/dataset")
 06:	
 07:	list.files(filePath)
 08:	setwd(filePath)

@@ -1,1 +1,1 @@
-# Recommender Systems: The Workbook
+# Recommender Systems: Examples

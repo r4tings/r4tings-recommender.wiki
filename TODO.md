@@ -12,8 +12,8 @@
     * ### [[표기법 | [Korean]-notation]]
     * ### [[수식 추출(extract_math.sh) | [Korean]-math]]
 * ### 다국어
-    * ### [[レコメンダー システム: ワークブック (TBD) | [Japanese]-home]]
-    * ### [[Recommender Systems: The Workbook (TBD) | [English]-home]]
+    * ### [[レコメンダー システム: 例題 (TBD) | [Japanese]-home]]
+    * ### [[Recommender Systems: Examples (TBD) | [English]-home]]
 
 
 # 참고

@@ -384,7 +384,7 @@ ZScoreTest**.java**
 interface)에서 빌드 도구인 Gradle Wrapper로 ZScoreTest클래스의 테스트 메서드인 zScoreNormalize를 실행해 봅니다.
 
 ```
-C:\GitHub\r4tings-workbook>gradlew clean :test --tests "com.r4tings.recommender.examples.ch03.ZScoreTest.zScoreNormalize"
+C:/r4tings/r4tings-recommender>gradlew clean :test --tests "com.r4tings.recommender.examples.ch03.ZScoreTest.zScoreNormalize"
 ```
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
@@ -410,7 +410,7 @@ C:\GitHub\r4tings-workbook>gradlew clean :test --tests "com.r4tings.recommender.
 
 
 ```
-C:\Users\user\Documents\r4tings-workbook>gradlew clean :test --tests "com.r4tings.recommender.examples.ch03.ZScoreTest.zScoreNormalize"
+C:/r4tings/r4tings-recommender>gradlew clean :test --tests "com.r4tings.recommender.examples.ch03.ZScoreTest.zScoreNormalize"
 ⋮
 - 생략 - 
 ⋮
@@ -579,7 +579,7 @@ ZScoreTest > [3] dataset/r4tings, ratings.parquet, ITEM, true, u4, i1,  0.577350
 01:	if (!require('data.table')) install.packages('data.table'); library('data.table')
 02:	if (!require('recommenderlab')) install.packages('recommenderlab'); library('recommenderlab')
 03:	
-04:	filePath <- file.path("C:/GitHub/r4tings-workbook/dataset")
+04:	filePath <- file.path("C:/r4tings/r4tings-recommender/dataset")
 05:	
 06:	list.files(filePath)
 07:	setwd(filePath)

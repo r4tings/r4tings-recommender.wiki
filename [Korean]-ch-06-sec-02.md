@@ -963,7 +963,7 @@ BaselineSingleValueDecomposition클래스의 recommend 메서드에 설정 가�
 BaselineSingleValueDecompositionTest.java
 
 ```java
-01:	package com.r4tings.recommender.workbook.ch06;
+01:	package com.r4tings.recommender.examples.ch06;
 02:	
 03:	import com.r4tings.recommender.model.svd.BaselineSingleValueDecomposition;
 04:	import com.r4tings.recommender.model.svd.BaselineSingleValueDecompositionParams;
@@ -972,7 +972,7 @@ BaselineSingleValueDecompositionTest.java
 07:	import com.r4tings.recommender.model.svd.baseline.SimpleMeanRatingBaseline;
 08:	import com.r4tings.recommender.model.svd.mf.SingleValueDecomposition;
 09:	import com.r4tings.recommender.model.svd.mf.SingleValueDecompositionModel;
-10:	import com.r4tings.recommender.workbook.AbstractSparkTests;
+10:	import com.r4tings.recommender.examples.AbstractSparkTests;
 11:	import lombok.extern.slf4j.Slf4j;
 12:	import org.apache.spark.ml.Estimator;
 13:	import org.apache.spark.sql.Dataset;
@@ -1229,7 +1229,7 @@ gradlew clean :test --tests com.r4tings.recommender.examples.ch06.BaselineSingle
 
 
 ```
-C:\GitHub\r4tings-workbook>gradlew clean :test --tests "com.r4tings.recommender.workbook.ch06.BaselineSingleValueDecompositionTest.baselineSingleValueDecompositionExamples"
+C:/r4tings/r4tings-recommender>gradlew clean :test --tests "com.r4tings.recommender.examples.ch06.BaselineSingleValueDecompositionTest.baselineSingleValueDecompositionExamples"
 ⋮
 - 생략 - 
 ⋮

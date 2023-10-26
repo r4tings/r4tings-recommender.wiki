@@ -161,7 +161,7 @@ KNearestNeighbors 클래스의 recommend 메서드에 설정 가능한 매개변
 KNearestNeighborsTest.java
 
 ```java
-01:	package com.r4tings.recommender.workbook.ch05;
+01:	package com.r4tings.recommender.examples.ch05;
 02:	
 03:	import com.r4tings.recommender.common.ml.param.Group;
 04:	import com.r4tings.recommender.data.normalize.RatingNormalizer;
@@ -169,7 +169,7 @@ KNearestNeighborsTest.java
 06:	import com.r4tings.recommender.model.knn.KNearestNeighborsParams;
 07:	import com.r4tings.recommender.model.knn.WeightedAverage;
 08:	import com.r4tings.recommender.model.measures.similarity.RatingSimilarityMeasurer;
-09:	import com.r4tings.recommender.workbook.AbstractSparkTests;
+09:	import com.r4tings.recommender.examples.AbstractSparkTests;
 10:	import lombok.extern.slf4j.Slf4j;
 11:	import org.apache.spark.sql.Dataset;
 12:	import org.apache.spark.sql.Row;
@@ -370,7 +370,7 @@ gradlew clean :test --tests com.r4tings.recommender.examples.ch05.KNearestNeighb
 
 
 ```
-C:\GitHub\r4tings-workbook>gradlew clean :test --tests "com.r4tings.recommender.workbook.ch05.KNearestNeighborsTest.kNearestNeighborsExamples"
+C:/r4tings/r4tings-recommender>gradlew clean :test --tests "com.r4tings.recommender.examples.ch05.KNearestNeighborsTest.kNearestNeighborsExamples"
 ⋮
 - 생략 - 
 ⋮
@@ -410,7 +410,7 @@ KNearestNeighborsTest > [1] dataset/r4tings, ratings.parquet, null, USER, COSINE
     +---+---------+---------+---------+---------+
 
     [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 54 neighborSimilarityDS.count: 4
-    [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 55 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> uting test com.r4tings.recommender.workbook.ch05.KNearestNeighborsTest
+    [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 55 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> uting test com.r4tings.recommender.examples.ch05.KNearestNeighborsTest
     +---+---------+---------+---------+---------+
     |lhs|       u1|       u2|       u3|       u5|
     +---+---------+---------+---------+---------+
@@ -418,7 +418,7 @@ KNearestNeighborsTest > [1] dataset/r4tings, ratings.parquet, null, USER, COSINE
     +---+---------+---------+---------+---------+
 
     [INFO ] c.r.r.model.knn.KNearestNeighbors.debugUserBased 351 neighborsRatingDS.count: 11
-    [INFO ] c.r.r.model.knn.KNearestNeighbors.debugUserBased 352 neighborsRatingDS.schema: struct<item:string,rhs:string,rating:double> ing test com.r4tings.recommender.workbook.ch05.KNearestNeighborsTest
+    [INFO ] c.r.r.model.knn.KNearestNeighbors.debugUserBased 352 neighborsRatingDS.schema: struct<item:string,rhs:string,rating:double> ing test com.r4tings.recommender.examples.ch05.KNearestNeighborsTest
     +---+---+---+---+---+
     |rhs| i3| i5| i7|i10|
     +---+---+---+---+---+
@@ -495,7 +495,7 @@ KNearestNeighborsTest > [2] dataset/r4tings, ratings.parquet, USER, MEAN_CENTERI
     +----+----------+----------+----------+----------+---------+----------+---------+---------+---------+----------+
 
     [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 291 neighborSimilarityDS.count: 4
-    [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 292 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> 4tings.recommender.workbook.ch05.KNearestNeighborsTest
+    [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 292 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> 4tings.recommender.examples.ch05.KNearestNeighborsTest
     +---+---------+---------+----------+----------+
     |lhs|       u1|       u2|        u3|        u5|
     +---+---------+---------+----------+----------+
@@ -503,7 +503,7 @@ KNearestNeighborsTest > [2] dataset/r4tings, ratings.parquet, USER, MEAN_CENTERI
     +---+---------+---------+----------+----------+
 
     [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 54 neighborSimilarityDS.count: 2
-    [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 55 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> uting test com.r4tings.recommender.workbook.ch05.KNearestNeighborsTest
+    [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 55 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> uting test com.r4tings.recommender.examples.ch05.KNearestNeighborsTest
     +---+---------+---------+
     |lhs|       u1|       u2|
     +---+---------+---------+
@@ -584,7 +584,7 @@ KNearestNeighborsTest > [3] dataset/r4tings, ratings.parquet, USER,        Z_SCO
     +----+----------+----------+----------+----------+---------+----------+---------+---------+---------+----------+
 
     [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 291 neighborSimilarityDS.count: 4
-    [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 292 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> 4tings.recommender.workbook.ch05.KNearestNeighborsTest
+    [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 292 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> 4tings.recommender.examples.ch05.KNearestNeighborsTest
     +---+---------+---------+----------+----------+
     |lhs|       u1|       u2|        u3|        u5|
     +---+---------+---------+----------+----------+
@@ -592,7 +592,7 @@ KNearestNeighborsTest > [3] dataset/r4tings, ratings.parquet, USER,        Z_SCO
     +---+---------+---------+----------+----------+
 
     [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 54 neighborSimilarityDS.count: 2
-    [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 55 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> uting test com.r4tings.recommender.workbook.ch05.KNearestNeighborsTest
+    [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 55 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> uting test com.r4tings.recommender.examples.ch05.KNearestNeighborsTest
     +---+---------+---------+
     |lhs|       u1|       u2|
     +---+---------+---------+
@@ -662,7 +662,7 @@ KNearestNeighborsTest > [4] dataset/r4tings, ratings.parquet, null, ITEM, COSINE
 
     [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 41 userRatedItems.count: 6
     [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 291 neighborSimilarityDS.count: 24
-    [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 292 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> 4tings.recommender.workbook.ch05.KNearestNeighborsTest
+    [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 292 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> 4tings.recommender.examples.ch05.KNearestNeighborsTest
     +---+---------+---------+---------+---------+---+---------+
     |lhs|       i1|       i2|       i4|       i6| i8|       i9|
     +---+---------+---------+---------+---------+---+---------+
@@ -673,7 +673,7 @@ KNearestNeighborsTest > [4] dataset/r4tings, ratings.parquet, null, ITEM, COSINE
     +---+---------+---------+---------+---------+---+---------+
 
     [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 54 neighborSimilarityDS.count: 12
-    [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 55 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> uting test com.r4tings.recommender.workbook.ch05.KNearestNeighborsTest
+    [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 55 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> uting test com.r4tings.recommender.examples.ch05.KNearestNeighborsTest
     +---+---------+---------+---------+---------+---------+
     |lhs|       i1|       i2|       i4|       i6|       i9|
     +---+---------+---------+---------+---------+---------+
@@ -684,7 +684,7 @@ KNearestNeighborsTest > [4] dataset/r4tings, ratings.parquet, null, ITEM, COSINE
     +---+---------+---------+---------+---------+---------+
 
     [INFO ] c.r.r.model.knn.KNearestNeighbors.debugUserBased 351 neighborsRatingDS.count: 6
-    [INFO ] c.r.r.model.knn.KNearestNeighbors.debugUserBased 352 neighborsRatingDS.schema: struct<rhs:string,user:string,rating:double> ing test com.r4tings.recommender.workbook.ch05.KNearestNeighborsTest
+    [INFO ] c.r.r.model.knn.KNearestNeighbors.debugUserBased 352 neighborsRatingDS.schema: struct<rhs:string,user:string,rating:double> ing test com.r4tings.recommender.examples.ch05.KNearestNeighborsTest
     +---+---+
     |rhs| u4|
     +---+---+
@@ -764,7 +764,7 @@ KNearestNeighborsTest > [5] dataset/r4tings, ratings.parquet, ITEM, MEAN_CENTERI
     +----+----------+----------+----------+----------+---------+----------+----------+---------+----------+----------+
 
     [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 291 neighborSimilarityDS.count: 24
-    [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 292 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> 4tings.recommender.workbook.ch05.KNearestNeighborsTest
+    [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 292 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> 4tings.recommender.examples.ch05.KNearestNeighborsTest
     +---+----------+----------+----------+----------+---+---------+
     |lhs|        i1|        i2|        i4|        i6| i8|       i9|
     +---+----------+----------+----------+----------+---+---------+
@@ -775,7 +775,7 @@ KNearestNeighborsTest > [5] dataset/r4tings, ratings.parquet, ITEM, MEAN_CENTERI
     +---+----------+----------+----------+----------+---+---------+
 
     [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 54 neighborSimilarityDS.count: 5
-    [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 55 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> uting test com.r4tings.recommender.workbook.ch05.KNearestNeighborsTest
+    [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 55 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> uting test com.r4tings.recommender.examples.ch05.KNearestNeighborsTest
     +---+---------+---------+---------+---------+
     |lhs|       i1|       i2|       i6|       i9|
     +---+---------+---------+---------+---------+
@@ -857,7 +857,7 @@ KNearestNeighborsTest > [6] dataset/r4tings, ratings.parquet, ITEM,        Z_SCO
     +----+----------+----------+----------+----------+---+----------+----------+---+----------+----------+
 
     [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 291 neighborSimilarityDS.count: 24
-    [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 292 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> 4tings.recommender.workbook.ch05.KNearestNeighborsTest
+    [INFO ] c.r.r.model.knn.KNearestNeighbors.getNeighborsSimilarity 292 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> 4tings.recommender.examples.ch05.KNearestNeighborsTest
     +---+----------+----------+----------+----------+---+---------+
     |lhs|        i1|        i2|        i4|        i6| i8|       i9|
     +---+----------+----------+----------+----------+---+---------+
@@ -868,7 +868,7 @@ KNearestNeighborsTest > [6] dataset/r4tings, ratings.parquet, ITEM,        Z_SCO
     +---+----------+----------+----------+----------+---+---------+
 
     [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 54 neighborSimilarityDS.count: 5
-    [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 55 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> uting test com.r4tings.recommender.workbook.ch05.KNearestNeighborsTest
+    [INFO ] c.r.r.model.knn.KNearestNeighbors.execute 55 neighborSimilarityDS.schema: struct<lhs:string,rhs:string,similarity:double> uting test com.r4tings.recommender.examples.ch05.KNearestNeighborsTest
     +---+---------+---------+---------+---------+
     |lhs|       i1|       i2|       i6|       i9|
     +---+---------+---------+---------+---------+
@@ -931,7 +931,7 @@ KNearestNeighborsTest > [6] dataset/r4tings, ratings.parquet, ITEM,        Z_SCO
 01:	if (!require('data.table')) install.packages('data.table') library('data.table')
 02:	if (!require('recommenderlab')) install.packages('recommenderlab') library('recommenderlab')
 03:	
-04:	filePath <- file.path("C:/Users/user/Documents/r4tings-workbook/dataset") # filePath <- file.path("C:/GitHub/r4tings-workbook/dataset")
+04:	filePath <- file.path("C:/r4tings/r4tings-recommender/dataset") # filePath <- file.path("C:/r4tings/r4tings-recommender/dataset")
 05:	
 06:	list.files(filePath)
 07:	setwd(filePath)
