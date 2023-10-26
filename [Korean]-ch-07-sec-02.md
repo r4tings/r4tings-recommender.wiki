@@ -485,11 +485,11 @@ TermFrequencyInverseDocumentFrequencyTest 클래스의 TermFrequencyInverseDocum
 TermFrequencyInverseDocumentFrequencyTest.java
 
 ```java
-01:	package com.r4tings.recommender.workbook.ch07;
+01:	package com.r4tings.recommender.examples.ch07;
 02:	
 03:	import com.r4tings.recommender.model.tfidf.TermFrequencyInverseDocumentFrequency;
 04:	import com.r4tings.recommender.model.tfidf.TermFrequencyInverseDocumentFrequencyParams;
-05:	import com.r4tings.recommender.workbook.AbstractSparkTests;
+05:	import com.r4tings.recommender.examples.AbstractSparkTests;
 06:	import lombok.extern.slf4j.Slf4j;
 07:	import org.apache.spark.sql.Dataset;
 08:	import org.apache.spark.sql.Row;
@@ -636,7 +636,7 @@ gradlew clean :test --tests com.r4tings.recommender.examples.ch07.TermFrequencyI
 
 
 ```
-C:\GitHub\r4tings-workbook>gradlew clean :test --tests "com.r4tings.recommender.workbook.ch07.TermFrequencyInverseDocumentFrequencyTest.termFrequencyInverseDocumentFrequencyExamples"
+C:\GitHub\r4tings-workbook>gradlew clean :test --tests "com.r4tings.recommender.examples.ch07.TermFrequencyInverseDocumentFrequencyTest.termFrequencyInverseDocumentFrequencyExamples"
 ⋮
 - 생략 - 
 ⋮

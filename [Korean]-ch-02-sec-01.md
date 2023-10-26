@@ -103,89 +103,105 @@ DatasetPrepareTest.java
 
 ```java
 01:	package com.r4tings.recommender.examples.ch02;
-02:	
-03:	import com.r4tings.recommender.test.AbstractSparkTests;
-04:	import lombok.extern.slf4j.Slf4j;
-05:	import net.lingala.zip4j.ZipFile;
-06:	import org.apache.commons.io.FileUtils;
-07:	import org.apache.spark.sql.Dataset;
-08:	import org.apache.spark.sql.Row;
-09:	import org.apache.spark.sql.SaveMode;
-10:	import org.junit.jupiter.api.Disabled;
-11:	import org.junit.jupiter.params.ParameterizedTest;
-12:	import org.junit.jupiter.params.provider.CsvSource;
-13:	
-14:	import java.io.File;
-15:	import java.io.IOException;
-16:	import java.net.URL;
-17:	import java.util.AbstractMap.SimpleEntry;
-18:	import java.util.Map;
-19:	import java.util.stream.Collectors;
-20:	import java.util.stream.Stream;
+02:	⋮
+03:	 생략 - 
+04:	⋮⋮
+05:	@Slf4j
+06:	public class DatasetPrepareTest extends AbstractSparkTests {
+07:	⋮
+08:	 생략 - 
+09:	⋮
+10:	 // @Disabled
+11:	  @ParameterizedTest
+12:	  @CsvSource({
+13:	    "http://www2.informatik.uni-freiburg.de/~cziegler/BX/BX-CSV-Dump.zip, /dataset/Book-Crossing/, BX-CSV-Dump.zip",
+14:	    "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip , /dataset/MovieLens/    , ml-latest-samll.zip  ",
+15:	    "https://files.grouplens.org/datasets/movielens/ml-latest.zip       , /dataset/MovieLens/    , ml-latest.zip  ",
+16:	  })
+17:	  public void downloadPublicDatasets(
+18:	      String source, @ConvertPathString String path, String downloadFile) throws ZipException {
+19:	
+20:	    File destination = new File(path + downloadFile);
 21:	
-22:	import static java.util.stream.Collectors.toMap;
-23:	import static org.junit.jupiter.api.Assertions.assertEquals;
-24:	import static org.junit.jupiter.api.Assertions.assertTrue;
-25:	
-26:	@Slf4j
-27:	public class DatasetPrepareTest extends AbstractSparkTests {
-28:	
-29:	// @Disabled
-30:	  @ParameterizedTest
-31:	  @CsvSource({
-32:	    "http://www2.informatik.uni-freiburg.de/~cziegler/BX/BX-CSV-Dump.zip, /dataset/Book-Crossing/, BX-CSV-Dump.zip",
-33:	    "https://files.grouplens.org/datasets/movielens/ml-latest.zip       , /dataset/MovieLens/    , ml-latest.zip  ",
-34:	  })
-35:	  public void downloadPublicDatasets(String source, String datasetPath, String downloadFile)
-36:	      throws IOException {
-37:	
-38:	    String destinationPath = System.getProperty("user.dir") + datasetPath;
-39:	
-40:	    File destination = new File(destinationPath + downloadFile);
-41:	
-42:	    FileUtils.copyURLToFile(new URL(source), destination);
-43:	
-44:	    assertTrue(destination.exists());
-45:	
-46:	    new ZipFile(destination).extractAll(destinationPath);
-47:	  }
-48:	
-49:	  @ParameterizedTest
-50:	  @CsvSource({
-51:	    "dataset/Book-Crossing/BX-Books.csv       , true",
-52:	    "dataset/Book-Crossing/BX-Book-Ratings.csv, true",
-53:	  })
-54:	  public void bookCrossingDataset(String csvPath, Boolean parquetSave) {
-55:	
-56:	    Map<String, String> options =
-57:	        Stream.of(
-58:	                new SimpleEntry<>("header", "true"),
-59:	                new SimpleEntry<>("inferSchema", "true"),
-60:	                new SimpleEntry<>("ignoreLeadingWhiteSpace", "true"),
-61:	                new SimpleEntry<>("ignoreTrailingWhiteSpace", "true"),
-62:	                new SimpleEntry<>("delimiter", ";"))
-63:	            .collect(toMap(SimpleEntry::getKey, SimpleEntry::getValue));
-64:	
-65:	    Dataset<Row> csvDS = spark.read().options(options).csv(csvPath);
+22:	    log.info("\nCopy [{}] to [{}]", source, destination);
+23:	
+24:	    try {
+25:	      FileUtils.copyURLToFile(new URL(source), destination);
+26:	    } catch (IOException e) {
+27:	      e.printStackTrace();
+28:	    }
+29:	
+30:	    new ZipFile(destination).extractAll(path);
+31:	
+32:	    assertTrue(destination.exists());
+33:	  }
+34:	
+35:	  // @Disabled
+36:	  @ParameterizedTest
+37:	  @CsvSource({
+38:	    "dataset/Book-Crossing/BX-Books.csv       ,",
+39:	    "dataset/Book-Crossing/BX-Book-Ratings.csv,",
+40:	  })
+41:	  public void bookCrossingDataset(@ConvertPathString String path) {
+42:	
+43:	    Map<String, String> options =
+44:	        Stream.of(
+45:	                new SimpleEntry<>("header", "true"),
+46:	                new SimpleEntry<>("ignoreLeadingWhiteSpace", "true"),
+47:	                new SimpleEntry<>("ignoreTrailingWhiteSpace", "true"),
+48:	                new SimpleEntry<>("sep", ";"))
+49:	            .collect(toMap(SimpleEntry::getKey, SimpleEntry::getValue));
+50:	
+51:	    Dataset<Row> csvDS = null;
+52:	    if (path.contains("BX-Books.csv")) {
+53:	      StructType schema =
+54:	          DataTypes.createStructType(
+55:	              new StructField[] {
+56:	                DataTypes.createStructField("ISBN", DataTypes.StringType, false),
+57:	                DataTypes.createStructField("Book-Title", DataTypes.StringType, false),
+58:	                DataTypes.createStructField("Book-Author", DataTypes.StringType, false),
+59:	                DataTypes.createStructField("Year-Of-Publication", DataTypes.IntegerType, false),
+60:	                DataTypes.createStructField("Publisher", DataTypes.StringType, false),
+61:	                DataTypes.createStructField("Image-URL-S", DataTypes.StringType, false),
+62:	                DataTypes.createStructField("Image-URL-M", DataTypes.StringType, false),
+63:	                DataTypes.createStructField("Image-URL-L", DataTypes.StringType, false),
+64:	              });
+65:	      csvDS = spark.read().schema(schema).options(options).csv(path);
 66:	
-67:	    log.info("count: {}", csvDS.count());
-68:	    csvDS.schema().printTreeString();
-69:	    csvDS.show();
-70:	
-71:	    String parquetPath = csvPath.replace("csv", "parquet");
-72:	    if (parquetSave) {
-73:	      csvDS.repartition(1).write().mode(SaveMode.Overwrite).parquet(parquetPath);
-74:	
-75:	      assertEquals(0, csvDS.except(spark.read().load(parquetPath)).count());
-76:	    }
-77:	
-78:	    assertEquals(0, csvDS.except(spark.read().load(parquetPath)).count());
-79:	  }
-80:	
-81:	⋮
-82:	- 생략 - 
-83:	⋮
-84:	
+67:	    } else if (path.contains("BX-Book-Ratings.csv")) {
+68:	      StructType schema =
+69:	          DataTypes.createStructType(
+70:	              new StructField[] {
+71:	                DataTypes.createStructField("User-ID", DataTypes.LongType, false),
+72:	                DataTypes.createStructField("ISBN", DataTypes.StringType, false),
+73:	                DataTypes.createStructField("Book-Rating", DataTypes.DoubleType, false),
+74:	              });
+75:	      csvDS =
+76:	          spark
+77:	              .read()
+78:	              .schema(schema)
+79:	              .options(options)
+80:	              .csv(path)
+81:	              .where(not(col("Book-Rating").equalTo(0)));
+82:	    }
+83:	
+84:	    log.info("count: {}", Objects.requireNonNull(csvDS).count());
+85:	
+86:	    csvDS.schema().printTreeString();
+87:	    csvDS.show();
+88:	
+89:	    String parquetPath = path.replace("csv", "parquet");
+90:	
+91:	    log.info("\n[{}]\n[{}]", path, parquetPath);
+92:	
+93:	    csvDS.repartition(1).write().mode(SaveMode.Overwrite).parquet(parquetPath);
+94:	
+95:	    assertEquals(0, csvDS.except(spark.read().load(parquetPath)).count());
+96:	  }
+97:	⋮
+98:	 생략 - 
+99:	⋮
+100:	}
 ```
 
 소스 코드에서 볼 수 있듯이 대부분의 코드는 테스트를 처리하기 위한 것으로 기본 흐름은 매우 단순합니다. downloadPublicDatasets 테스트 메서드는 ❶ 데이터셋을 내려받고 압축 해제를 한 번만 실행할 예정으로 실행 후에는 \@Disabled 어노테이션을 주석 처리할 것입니다(29행). 먼저 ❷ 매개변수를 바꿔가면서 실행하고 결과를 확인하기 위한 CSV 형식의 인자 목록을 설정합니다(31\~34행). ❸ URL을 통해 내려받은 파일을 비교 확인합니다(42\~43행). ❹ 내려받은 파일의 압축을 해제합니다.
@@ -205,7 +221,7 @@ downloadPublicDatasets *테스트 메서드*
 실행해 봅니다.
 
 ```
-C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.downloadPublicDatasets
+PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.downloadPublicDatasets
 ```
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
@@ -215,6 +231,7 @@ C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.re
 @ParameterizedTest
 @CsvSource({
   "http://www2.informatik.uni-freiburg.de/~cziegler/BX/BX-CSV-Dump.zip, /dataset/Book-Crossing/, BX-CSV-Dump.zip",
+  "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip , /dataset/MovieLens/    , ml-latest-samll.zip  ",
   "https://files.grouplens.org/datasets/movielens/ml-latest.zip       , /dataset/MovieLens/    , ml-latest.zip  ",
 })
 ```
@@ -227,18 +244,25 @@ C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.re
 | URL                                                                 | 경로                    | 파일명          |
 |---------------------------------------------------------------------|-------------------------|-----------------|
 | http://www2.informatik.uni-freiburg.de/~cziegler/BX/BX-CSV-Dump.zip | /dataset/Book-Crossing/ | BX-CSV-Dump.zip |
+| https://files.grouplens.org/datasets/movielens/ml-latest-small.zip  | /dataset/MovieLens/     | ml-latest-samll.zip   |
 | https://files.grouplens.org/datasets/movielens/ml-latest.zip        | /dataset/MovieLens/     | ml-latest.zip   |
 
 예제 코드를 실행 후 출력된 결과 중 주요 부분은 다음과 같습니다.
 
 ```
-C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.downloadPublicDatasets
+PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.downloadPublicDatasets
 ⋮
 - 생략 - 
 ⋮
-DatasetPrepareTest > [1] http://www2.informatik.uni-freiburg.de/~cziegler/BX/BX-CSV-Dump.zip, /dataset/Book-Crossing/, BX-CSV-Dump.zip PASSED
-
-DatasetPrepareTest > [2] https://files.grouplens.org/datasets/movielens/ml-latest.zip, /dataset/MovieLens/, ml-latest.zip PASSED 
+DatasetPrepareTest > downloadPublicDatasets(String, String, String) > [1] http://www2.informatik.uni-freiburg.de/~cziegler/BX/BX-CSV-Dump.zip, /dataset/Book-Crossing/, BX-CSV-Dump.zip PASSED
+⋮
+- 생략 - 
+⋮
+DatasetPrepareTest > downloadPublicDatasets(String, String, String) > [2] https://files.grouplens.org/datasets/movielens/ml-latest-small.zip, /dataset/MovieLens/, ml-latest-samll.zip PASSED
+⋮
+- 생략 - 
+⋮
+DatasetPrepareTest > downloadPublicDatasets(String, String, String) > [3] https://files.grouplens.org/datasets/movielens/ml-latest.zip, /dataset/MovieLens/, ml-latest.zip PASSED
 ⋮
 - 생략 - 
 ⋮
@@ -252,7 +276,7 @@ bookCrossingDataset*테스트 메서드*
 bookCrossingDataset를 실행해 봅니다.
 
 ```
-C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.bookCrossingDataset
+PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.bookCrossingDataset
 ```
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
@@ -278,12 +302,12 @@ C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.re
 예제 코드를 실행 후 출력된 결과 중 주요 부분은 다음과 같습니다.
 
 ```
-01:	C:\GitHub\r4tings-workbook>gradlew clean test --tests com.r4tings.recommender.workbook.ch02.DatasetPrepareTest.bookCrossingDataset
+01:	PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.bookCrossingDataset
 02:	⋮
 03:	- 생략 - 
 04:	⋮
-05:	DatasetPrepareTest > [1] dataset/Book-Crossing/BX-Books.csv, false STANDARD_OUT
-06:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.bookCrossingDataset 67 count: 271379
+05:	DatasetPrepareTest > bookCrossingDataset(String) > [1] dataset/Book-Crossing/BX-Books.csv STANDARD_OUT
+06:	    [INFO ] c.r.r.examples.ch02.DatasetPrepareTest.bookCrossingDataset 67 count: 271379
 07:	    root
 08:	     |-- ISBN: string (nullable = true)
 09:	     |-- Book-Title: string (nullable = true)
@@ -324,7 +348,7 @@ C:\GitHub\r4tings-recommender-examples>gradlew clean test --tests com.r4tings.re
 44:	DatasetPrepareTest > [1] dataset/Book-Crossing/BX-Books.csv, false PASSED
 45:	
 46:	DatasetPrepareTest > [2] dataset/Book-Crossing/BX-Book-Ratings.csv, false STANDARD_OUT
-47:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.bookCrossingDataset 67 count: 1149780
+47:	    [INFO ] c.r.r.examples.ch02.DatasetPrepareTest.bookCrossingDataset 67 count: 1149780
 48:	    root
 49:	     |-- User-ID: integer (nullable = true)
 50:	     |-- ISBN: string (nullable = true)

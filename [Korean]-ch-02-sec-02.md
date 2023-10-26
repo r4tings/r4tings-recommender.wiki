@@ -205,12 +205,12 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 예제 코드를 실행 후 출력된 결과 중 주요 부분은 다음과 같습니다.
 
 ```
-01:	C:\GitHub\r4tings-workbook>gradlew clean test --tests com.r4tings.recommender.workbook.ch02.DatasetPrepareTest.movieLensDataset
+01:	PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.movieLensDataset
 02:	⋮
 03:	- 생략 - 
 04:	⋮
 05:	DatasetPrepareTest > [1] dataset/MovieLens/ml-latest/movies.csv, false STANDARD_OUT
-06:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.movieLensDataset 99 count: 58098
+06:	    [INFO ] c.r.r.examples.ch02.DatasetPrepareTest.movieLensDataset 99 count: 58098
 07:	    root
 08:	     |-- movieId: integer (nullable = true)
 09:	     |-- title: string (nullable = true)
@@ -246,8 +246,8 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 39:	DatasetPrepareTest > [1] dataset/MovieLens/ml-latest/movies.csv, false PASSED
 40:	
 41:	DatasetPrepareTest > [2] dataset/MovieLens/ml-latest/ratings.csv, false STANDARD_OUT
-42:	    [INFO ] c.r.r.workbook.AbstractSparkTests.setUp 59 [2] dataset/MovieLens/ml-latest/ratings.csv, false
-43:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.movieLensDataset 99 count: 27753444
+42:	    [INFO ] c.r.r.examples.AbstractSparkTests.setUp 59 [2] dataset/MovieLens/ml-latest/ratings.csv, false
+43:	    [INFO ] c.r.r.examples.ch02.DatasetPrepareTest.movieLensDataset 99 count: 27753444
 44:	    root
 45:	     |-- userId: integer (nullable = true)
 46:	     |-- movieId: integer (nullable = true)
@@ -284,8 +284,8 @@ C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4ting
 77:	DatasetPrepareTest > [2] dataset/MovieLens/ml-latest/ratings.csv, false PASSED
 78:	
 79:	DatasetPrepareTest > [3] dataset/MovieLens/ml-latest/tags.csv, false STANDARD_OUT
-80:	    [INFO ] c.r.r.workbook.AbstractSparkTests.setUp 59 [3] dataset/MovieLens/ml-latest/tags.csv, false
-81:	    [INFO ] c.r.r.workbook.ch02.DatasetPrepareTest.movieLensDataset 99 count: 1108997
+80:	    [INFO ] c.r.r.examples.AbstractSparkTests.setUp 59 [3] dataset/MovieLens/ml-latest/tags.csv, false
+81:	    [INFO ] c.r.r.examples.ch02.DatasetPrepareTest.movieLensDataset 99 count: 1108997
 82:	    root
 83:	     |-- userId: integer (nullable = true)
 84:	     |-- movieId: integer (nullable = true)
