@@ -134,37 +134,43 @@ DatasetPrepareTest.java
 10:	// @Disabled
 11:	  @ParameterizedTest
 12:	  @CsvSource({
-13:	    "dataset/MovieLens/ml-latest/movies.csv , false",
-14:	    "dataset/MovieLens/ml-latest/ratings.csv, false",
-15:	    "dataset/MovieLens/ml-latest/tags.csv   , false",
-16:	  })
-17:	  public void movieLensDataset(@ConvertPathString String path, Boolean parquetSave) {
-18:	
-19:	    Map<String, String> options =
-20:	        Stream.of(
-21:	                new SimpleEntry<>("header", "true"),
-22:	                new SimpleEntry<>("inferSchema", "true"),
-23:	                new SimpleEntry<>("ignoreLeadingWhiteSpace", "true"),
-24:	                new SimpleEntry<>("ignoreTrailingWhiteSpace", "true"))
-25:	            .collect(Collectors.toMap(SimpleEntry::getKey, SimpleEntry::getValue));
-26:	
-27:	    Dataset<Row> csvDS = spark.read().options(options).csv(path);
-28:	
-29:	    log.info("count: {}", Objects.requireNonNull(csvDS).count());
-30:	
-31:	    csvDS.schema().printTreeString();
-32:	    csvDS.show();
-33:	
-34:	    if (parquetSave) {
-35:	      String parquetPath = path.replace("csv", "parquet");
-36:	      csvDS.repartition(1).write().mode(SaveMode.Overwrite).parquet(parquetPath);
-37:	      assertEquals(0, csvDS.except(spark.read().load(parquetPath)).count());
-38:	    }
-39:	  }
-40:	⋮
-41:	- 생략 - 
-42:	⋮
-43:	}
+13:	    "dataset/MovieLens/ml-latest/movies.csv       , false",
+14:	    "dataset/MovieLens/ml-latest/ratings.csv      , false",
+15:	    "dataset/MovieLens/ml-latest/tags.csv         , false",
+16:	    //    "dataset/MovieLens/ml-coursera/movies.csv     , false",
+17:	    //    "dataset/MovieLens/ml-coursera/ratings.csv    , false",
+18:	    //    "dataset/MovieLens/ml-coursera/tags.csv       , false",
+19:	    //    "dataset/MovieLens/ml-latest-small/movies.csv , false",
+20:	    //    "dataset/MovieLens/ml-latest-small/ratings.csv, false",
+21:	    //    "dataset/MovieLens/ml-latest-small/tags.csv   , false",
+22:	  })
+23:	  public void movieLensDataset(@ConvertPathString String path, Boolean parquetSave) {
+24:	
+25:	    Map<String, String> options =
+26:	        Stream.of(
+27:	                new SimpleEntry<>("header", "true"),
+28:	                new SimpleEntry<>("inferSchema", "true"),
+29:	                new SimpleEntry<>("ignoreLeadingWhiteSpace", "true"),
+30:	                new SimpleEntry<>("ignoreTrailingWhiteSpace", "true"))
+31:	            .collect(Collectors.toMap(SimpleEntry::getKey, SimpleEntry::getValue));
+32:	
+33:	    Dataset<Row> csvDS = spark.read().options(options).csv(path);
+34:	
+35:	    log.info("count: {}", Objects.requireNonNull(csvDS).count());
+36:	
+37:	    csvDS.schema().printTreeString();
+38:	    csvDS.show();
+39:	
+40:	    if (parquetSave) {
+41:	      String parquetPath = path.replace("csv", "parquet");
+42:	      csvDS.repartition(1).write().mode(SaveMode.Overwrite).parquet(parquetPath);
+43:	      assertEquals(0, csvDS.except(spark.read().load(parquetPath)).count());
+44:	    }
+45:	  }
+46:	⋮
+47:	- 생략 - 
+48:	⋮
+49:	}
 ```
 
 소스 코드에서 볼 수 있듯이 대부분의 코드는 테스트 처리를 위한 것으로 기본 흐름은 매우 단순합니다. 먼저 ❶ 매개변수를 바꿔가면서 실행하고 결과를 확인하기 위한 CSV 형식의 인자 목록을 설정합니다(10\~14행). 반복 실행되는 r4tingsDataset 메서드에서는 테스트 인자들을 매개변수로 받습니다.
@@ -184,15 +190,15 @@ DatasetPrepareTest.java
 ```
 @ParameterizedTest
 @CsvSource({
-<<<<<<< HEAD
-  "dataset/MovieLens/ml-latest/movies.csv , false",
-  "dataset/MovieLens/ml-latest/ratings.csv, false",
-  "dataset/MovieLens/ml-latest/tags.csv   , false",
-=======
-  "dataset/MovieLens/ml-latest/movies.csv ,",
-  "dataset/MovieLens/ml-latest/ratings.csv,",
-  "dataset/MovieLens/ml-latest/tags.csv   ,",
->>>>>>> ec0b4070ed2cd71f74eeef65b33112c45474308f
+  "dataset/MovieLens/ml-latest/movies.csv       , false",
+  "dataset/MovieLens/ml-latest/ratings.csv      , false",
+  "dataset/MovieLens/ml-latest/tags.csv         , false",
+  //    "dataset/MovieLens/ml-coursera/movies.csv     , false",
+  //    "dataset/MovieLens/ml-coursera/ratings.csv    , false",
+  //    "dataset/MovieLens/ml-coursera/tags.csv       , false",
+  //    "dataset/MovieLens/ml-latest-small/movies.csv , false",
+  //    "dataset/MovieLens/ml-latest-small/ratings.csv, false",
+  //    "dataset/MovieLens/ml-latest-small/tags.csv   , false",
 })
 ```
 
