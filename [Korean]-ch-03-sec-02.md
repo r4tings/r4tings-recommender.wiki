@@ -250,7 +250,7 @@ MeanCenteringNormalizer 클래스의 인스턴스에 설정 가능한 매개변�
 생성된 MeanCenteringNormalizer 인스턴스는 RatingNormalizer 클래스에 구현된 transform 메서드를 사용하여 평점 데이터를 입력받아 평점을 평균 중심화된 평점으로 변환할 수 있습니다.
 
 ```java
-Dataset\<Row\> normalizedRatingDS = normalizer.transform(ratingDS);
+Dataset<Row> normalizedRatingDS = normalizer.transform(ratingDS);
 ```
 
 **3.2.3.2 예제 코드 살펴보기**

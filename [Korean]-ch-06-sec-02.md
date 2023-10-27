@@ -699,7 +699,7 @@ SimpleMeanRatingBaseline 클래스의 인스턴스에 설정 가능한 매개변
 
 
 다음 코드와 같이 생성된 SimpleMeanRatingBaseline 클래스의 인스턴스를 생성한 후 fit 메서드를 사용하여 평점 기준선 모델인 MeanRatingBaselineModel 클래스를 생성하고 결과를
-transform 메서드를 사용하여 Dataset\<Row\>으로 변환할 수 있습니다.
+transform 메서드를 사용하여 Dataset<Row>으로 변환할 수 있습니다.
 
 ```java
 Dataset<Row> ratingDS = spark.read().load(path);
@@ -720,7 +720,7 @@ SimpleMeanRatingBaseline 클래스의 fit 메서드에 설정 가능한 매개�
 
 | 매개변수 | 유형           | 필수여부 | 기본값 | 설명                                        |
 |----------|----------------|----------|--------|---------------------------------------------|
-| ratingDS | Dataset\<Row\> | O        | \-     | Spark의 Dataset\<Row\> 유형인 평점 데이터셋 |
+| ratingDS | Dataset<Row> | O        | \-     | Spark의 Dataset<Row> 유형인 평점 데이터셋 |
 
 MeanRatingBaselineModel 클래스의 transform 메서드에 설정 가능한 매개변수는 다음과 같습니다.
 
@@ -728,7 +728,7 @@ MeanRatingBaselineModel 클래스의 transform 메서드에 설정 가능한 매
 
 | 매개변수 | 유형           | 필수여부 | 기본값 | 설명                                        |
 |----------|----------------|----------|--------|---------------------------------------------|
-| ratingDS | Dataset\<Row\> | O        | \-     | Spark의 Dataset\<Row\> 유형인 평점 데이터셋 |
+| ratingDS | Dataset<Row> | O        | \-     | Spark의 Dataset<Row> 유형인 평점 데이터셋 |
 
 
 GeneralMeanRatingBaseline 클래스는 일반 평점 기준선 추정을 위해 필요한 매개변수의 설정이나 기본값 변경이 필요한 경우에는 필요에 따라 다음 코드와 같이 빌더 패턴을 사용하여 인스턴스를 생성할 수
@@ -762,7 +762,7 @@ GeneralMeanRatingBaseline 클래스의 인스턴스에 설정 가능한 매개�
 
 
 다음 코드와 같이 생성된 GeneralMeanRatingBaseline 클래스의 인스턴스를 생성한 후 fit 메서드를 사용하여 평점 기준선 모델인 MeanRatingBaselineModel 클래스를 생성하고 결과를
-transform 메서드를 사용하여 Dataset\<Row\>으로 변환할 수 있습니다.
+transform 메서드를 사용하여 Dataset<Row>으로 변환할 수 있습니다.
 
 ```java
 Dataset<Row> ratingDS = spark.read().load(path);
@@ -788,7 +788,7 @@ GeneralMeanRatingBaseline 클래스의 fit 메서드에 설정 가능한 매개�
 
 | 매개변수 | 유형           | 필수여부 | 기본값 | 설명                                        |
 |----------|----------------|----------|--------|---------------------------------------------|
-| ratingDS | Dataset\<Row\> | O        | \-     | Spark의 Dataset\<Row\> 유형인 평점 데이터셋 |
+| ratingDS | Dataset<Row> | O        | \-     | Spark의 Dataset<Row> 유형인 평점 데이터셋 |
 
 MeanRatingBaselineModel 클래스의 transform 메서드에 설정 가능한 매개변수는 다음과 같습니다.
 
@@ -796,7 +796,7 @@ MeanRatingBaselineModel 클래스의 transform 메서드에 설정 가능한 매
 
 | 매개변수 | 유형           | 필수여부 | 기본값 | 설명                                        |
 |----------|----------------|----------|--------|---------------------------------------------|
-| ratingDS | Dataset\<Row\> | O        | \-     | Spark의 Dataset\<Row\> 유형인 평점 데이터셋 |
+| ratingDS | Dataset<Row> | O        | \-     | Spark의 Dataset<Row> 유형인 평점 데이터셋 |
 
 
 **(레이블) 특잇값 분해**
@@ -839,7 +839,7 @@ SingleValueDecomposition 클래스의 인스턴스에 설정 가능한 매개변
 | outputCol | String  | Ｘ       | “similarity” | 출력 컬럼명(기본값: “bias”)으로 기준선 추정된 평점             |
 
 다음 코드와 같이 생성된 SingleValueDecomposition 클래스의 인스턴스를 생성한 후 fit 메서드를 사용하여 평점 기준선 모델인 SingleValueDecompositionModel 클래스를 생성하고
-결과를 transform 메서드를 사용하여 Dataset\<Row\>으로 변환할 수 있습니다.
+결과를 transform 메서드를 사용하여 Dataset<Row>으로 변환할 수 있습니다.
 
 ```java
 Dataset<Row> ratingDS = spark.read().load(path);
@@ -868,7 +868,7 @@ SingleValueDecomposition 클래스의 fit 메서드에 설정 가능한 매개�
 
 | 매개변수 | 유형           | 필수여부 | 기본값 | 설명                                        |
 |----------|----------------|----------|--------|---------------------------------------------|
-| ratingDS | Dataset\<Row\> | O        | \-     | Spark의 Dataset\<Row\> 유형인 평점 데이터셋 |
+| ratingDS | Dataset<Row> | O        | \-     | Spark의 Dataset<Row> 유형인 평점 데이터셋 |
 
 SingleValueDecompositionModel 클래스의 transform 메서드에 설정 가능한 매개변수는 다음과 같습니다.
 
@@ -876,7 +876,7 @@ SingleValueDecompositionModel 클래스의 transform 메서드에 설정 가능�
 
 | 매개변수 | 유형           | 필수여부 | 기본값 | 설명                                        |
 |----------|----------------|----------|--------|---------------------------------------------|
-| ratingDS | Dataset\<Row\> | O        | \-     | Spark의 Dataset\<Row\> 유형인 평점 데이터셋 |
+| ratingDS | Dataset<Row> | O        | \-     | Spark의 Dataset<Row> 유형인 평점 데이터셋 |
 
 
 **(레이블) SVD기반 평점 예측 및 추천**
@@ -950,7 +950,7 @@ BaselineSingleValueDecomposition클래스의 recommend 메서드에 설정 가�
 
 | 매개변수 | 유형           | 필수여부 | 기본값 | 설명                                        |
 |----------|----------------|----------|--------|---------------------------------------------|
-| ratings  | Dataset\<Row\> | O        | \-     | Spark의 Dataset\<Row\> 유형인 평점 데이터셋 |
+| ratings  | Dataset<Row> | O        | \-     | Spark의 Dataset<Row> 유형인 평점 데이터셋 |
 | topN     | Integer        | O        | \-     | 추천 아이템 수                              |
 | userId   | Object         | O        | \-     | 추천 받을 사용자 ID                         |
 
@@ -1095,12 +1095,12 @@ BaselineSingleValueDecompositionTest.java
 45행) ❸ 평점 기준선 추정을 위해 필요한 매개변수를 설정하여 SimpleMeanRatingBaseline 클래스 또는 GeneralMeanRatingBaseline 클래스의 인스턴스를 생성하고(47\~56행) ❹
 평점 기준선 모델인 MeanRatingBaselineModel을 생성합니다(58행).
 
-❺ 생성된 평점 기준선 모델을 Dataset\<Row\>으로 변환합니다(60행). ❻ "직접 계산하기"에서 계산해 본 결과(평점 기준선 추정값)에 해당하는 기댓값(Expected)과 예제 코드의 실행 결과인 실제
+❺ 생성된 평점 기준선 모델을 Dataset<Row>으로 변환합니다(60행). ❻ "직접 계산하기"에서 계산해 본 결과(평점 기준선 추정값)에 해당하는 기댓값(Expected)과 예제 코드의 실행 결과인 실제
 값(Actual)의 소수 자릿수 7자리까지 비교합니다(60\~71행). ❼ "직접 계산하기"에서 계산해 본 결과(평점 잔차)에 해당하는 기댓값(Expected)과 예제 코드의 실행 결과인 실제 값(Actual)의
 소수 자릿수 7자리까지 비교합니다(73\~82행).
 
 ❽ 특잇값 분해를 위해 필요한 매개변수를 설정하여 SingleValueDecomposition 클래스의 인스턴스를 생성하고(84\~85행) ❾ 특잇값 분해 모델인
-SingleValueDecompositionModel을 생성합니다(87행). ❿ 생성된 특잇값 분해 모델을 Dataset\<Row\>으로 변환합니다(89행). ⑪ "직접 계산하기"에서 계산해 본 결과(근사된 평점)에
+SingleValueDecompositionModel을 생성합니다(87행). ❿ 생성된 특잇값 분해 모델을 Dataset<Row>으로 변환합니다(89행). ⑪ "직접 계산하기"에서 계산해 본 결과(근사된 평점)에
 해당하는 기댓값(Expected)과 예제 코드의 실행 결과인 실제 값(Actual)의 소수 자릿수 7자리까지 비교합니다(91\~98행).
 
 ⑪ "직접 계산하기"에서 계산해 본 결과(평점 잔차)에 해당하는 기댓값(Expected)과 예제 코드의 실행 결과인 실제 값(Actual)의 소수 자릿수 7자리까지 비교합니다(100행). ⑫ 이웃 기반 협업 필터링

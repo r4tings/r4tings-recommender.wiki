@@ -618,7 +618,7 @@ AssociationRuleMining 클래스의 recommend 메서드에 설정 가능한 매�
 
 | 매개변수 | 유형           | 필수여부 | 기본값 | 설명                                        |
 |----------|----------------|----------|--------|---------------------------------------------|
-| ratings  | Dataset\<Row\> | O        | \-     | Spark의 Dataset\<Row\> 유형인 평점 데이터셋 |
+| ratings  | Dataset<Row> | O        | \-     | Spark의 Dataset<Row> 유형인 평점 데이터셋 |
 | topN     | Integer        | O        | \-     | 추천 아이템 수                              |
 | itemId   | Object         | O        | \-     | 추천 받을 아이템 ID                         |
 

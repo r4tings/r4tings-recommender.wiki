@@ -1962,7 +1962,7 @@ NaN에 대한 설명 추가 필요
 </tbody>
 </table>
 
-NaN에 대한 설명 추가 필요 -\> 정규화
+NaN에 대한 설명 추가 필요 -> 정규화
 
 예를 들어 아이템 ${i_3}$과 아이템 ${i_1}$의 유사도를 코사인 유사도를 사용하여 계산해봅니다. 다음 표는 아이템 ${i_3}$과 아이템 ${i_1}$의 평점 데이터를 사용자는 행, 아이템은 열로 나타낸
 것입니다.
@@ -2264,7 +2264,7 @@ outputCol String Ｘ         "similarity"   출력 컬럼명(기본값: "similar
 생성된 CosineSimilarityMeasurer 인스턴스는 RatingSimilarityMeasurer 클래스에 구현된 transform 메서드를 사용하여 평점 데이터를 입력받아 평점을 평균 중심화된 평점으로
 변환할 수 있습니다.
 
-> Dataset\<Row\> similarityDS = measurer.transform(ratingDS);
+> Dataset<Row> similarityDS = measurer.transform(ratingDS);
 
 **4.2.3.2 예제 코드 살펴보기**
 

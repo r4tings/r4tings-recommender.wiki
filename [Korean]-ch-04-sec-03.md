@@ -688,7 +688,7 @@ $${{\mathop{\rm sim}\nolimits} _{pearson}}(i,j) = \frac{1}{{1 + (1 - 1)}} = 1$$
 </tbody>
 </table>
 
-NaN에 대한 설명 추가 필요 -\> R코드 실행 결과에도 recommenderlab과 비교 설명 필요
+NaN에 대한 설명 추가 필요 -> R코드 실행 결과에도 recommenderlab과 비교 설명 필요
 
 **4.3.3 예제 코드 실행해보기**
 
@@ -775,7 +775,7 @@ outputCol String Ｘ         "similarity"   출력 컬럼명(기본값: "similar
 생성된 PearsonSimilarityMeasurer 인스턴스는 RatingSimilarityMeasurer클래스에 구현된 transform 메서드를 사용하여 평점 데이터를 입력받아 평점을 평균 중심화된 평점으로
 변환할 수 있습니다.
 
-> Dataset\<Row\> similarityDS = measurer.transform(ratingDS);
+> Dataset<Row> similarityDS = measurer.transform(ratingDS);
 
 **4.3.3.2 예제 코드 살펴보기**
 
