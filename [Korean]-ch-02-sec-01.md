@@ -221,7 +221,7 @@ downloadPublicDatasets *테스트 메서드*
 실행해 봅니다.
 
 ```
-PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.downloadPublicDatasets
+./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.downloadPublicDatasets
 ```
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
@@ -276,7 +276,7 @@ bookCrossingDataset*테스트 메서드*
 bookCrossingDataset를 실행해 봅니다.
 
 ```
-PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.bookCrossingDataset
+./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.bookCrossingDataset
 ```
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
@@ -302,89 +302,94 @@ PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests 
 예제 코드를 실행 후 출력된 결과 중 주요 부분은 다음과 같습니다.
 
 ```
-01:	PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.bookCrossingDataset
-02:	⋮
-03:	- 생략 - 
-04:	⋮
-05:	DatasetPrepareTest > bookCrossingDataset(String) > [1] dataset/Book-Crossing/BX-Books.csv STANDARD_OUT
-06:	    [INFO ] c.r.r.examples.ch02.DatasetPrepareTest.bookCrossingDataset 67 count: 271379
-07:	    root
-08:	     |-- ISBN: string (nullable = true)
-09:	     |-- Book-Title: string (nullable = true)
-10:	     |-- Book-Author: string (nullable = true)
-11:	     |-- Year-Of-Publication: integer (nullable = true)
-12:	     |-- Publisher: string (nullable = true)
-13:	     |-- Image-URL-S: string (nullable = true)
-14:	     |-- Image-URL-M: string (nullable = true)
-15:	     |-- Image-URL-L: string (nullable = true)
-16:	
-17:	    +----------+--------------------+--------------------+-------------------+--------------------+--------------------+--------------------+--------------------+
-18:	    |      ISBN|          Book-Title|         Book-Author|Year-Of-Publication|           Publisher|         Image-URL-S|         Image-URL-M|         Image-URL-L|
-19:	    +----------+--------------------+--------------------+-------------------+--------------------+--------------------+--------------------+--------------------+
-20:	    |0195153448| Classical Mythology|  Mark P. O. Morford|               2002|Oxford University...|http://images.ama...|http://images.ama...|http://images.ama...|
-21:	    |0002005018|        Clara Callan|Richard Bruce Wright|               2001|HarperFlamingo Ca...|http://images.ama...|http://images.ama...|http://images.ama...|
-22:	    |0060973129|Decision in Normandy|        Carlo D'Este|               1991|     HarperPerennial|http://images.ama...|http://images.ama...|http://images.ama...|
-23:	    |0374157065|Flu: The Story of...|    Gina Bari Kolata|               1999|Farrar Straus Giroux|http://images.ama...|http://images.ama...|http://images.ama...|
-24:	    |0393045218|The Mummies of Ur...|     E. J. W. Barber|               1999|W. W. Norton &amp...|http://images.ama...|http://images.ama...|http://images.ama...|
-25:	    |0399135782|The Kitchen God's...|             Amy Tan|               1991|    Putnam Pub Group|http://images.ama...|http://images.ama...|http://images.ama...|
-26:	    |0425176428|What If?: The Wor...|       Robert Cowley|               2000|Berkley Publishin...|http://images.ama...|http://images.ama...|http://images.ama...|
-27:	    |0671870432|     PLEADING GUILTY|         Scott Turow|               1993|          Audioworks|http://images.ama...|http://images.ama...|http://images.ama...|
-28:	    |0679425608|Under the Black F...|     David Cordingly|               1996|        Random House|http://images.ama...|http://images.ama...|http://images.ama...|
-29:	    |074322678X|Where You'll Find...|         Ann Beattie|               2002|            Scribner|http://images.ama...|http://images.ama...|http://images.ama...|
-30:	    |0771074670|Nights Below Stat...|David Adams Richards|               1988|     Emblem Editions|http://images.ama...|http://images.ama...|http://images.ama...|
-31:	    |080652121X|Hitler's Secret B...|          Adam Lebor|               2000|       Citadel Press|http://images.ama...|http://images.ama...|http://images.ama...|
-32:	    |0887841740|  The Middle Stories|         Sheila Heti|               2004|House of Anansi P...|http://images.ama...|http://images.ama...|http://images.ama...|
-33:	    |1552041778|            Jane Doe|        R. J. Kaiser|               1999|          Mira Books|http://images.ama...|http://images.ama...|http://images.ama...|
-34:	    |1558746218|A Second Chicken ...|       Jack Canfield|               1998|Health Communicat...|http://images.ama...|http://images.ama...|http://images.ama...|
-35:	    |1567407781|The Witchfinder (...|   Loren D. Estleman|               1998|Brilliance Audio ...|http://images.ama...|http://images.ama...|http://images.ama...|
-36:	    |1575663937|More Cunning Than...|  Robert Hendrickson|               1999|Kensington Publis...|http://images.ama...|http://images.ama...|http://images.ama...|
-37:	    |1881320189|Goodbye to the Bu...|        Julia Oliver|               1994|      River City Pub|http://images.ama...|http://images.ama...|http://images.ama...|
-38:	    |0440234743|       The Testament|        John Grisham|               1999|                Dell|http://images.ama...|http://images.ama...|http://images.ama...|
-39:	    |0452264464|Beloved (Plume Co...|       Toni Morrison|               1994|               Plume|http://images.ama...|http://images.ama...|http://images.ama...|
-40:	    +----------+--------------------+--------------------+-------------------+--------------------+--------------------+--------------------+--------------------+
-41:	    only showing top 20 rows
-42:	
-43:	
-44:	DatasetPrepareTest > [1] dataset/Book-Crossing/BX-Books.csv, false PASSED
-45:	
-46:	DatasetPrepareTest > [2] dataset/Book-Crossing/BX-Book-Ratings.csv, false STANDARD_OUT
-47:	    [INFO ] c.r.r.examples.ch02.DatasetPrepareTest.bookCrossingDataset 67 count: 1149780
-48:	    root
-49:	     |-- User-ID: integer (nullable = true)
-50:	     |-- ISBN: string (nullable = true)
-51:	     |-- Book-Rating: integer (nullable = true)
-52:	
-53:	    +-------+----------+-----------+
-54:	    |User-ID|      ISBN|Book-Rating|
-55:	    +-------+----------+-----------+
-56:	    | 276725|034545104X|          0|
-57:	    | 276726|0155061224|          5|
-58:	    | 276727|0446520802|          0|
-59:	    | 276729|052165615X|          3|
-60:	    | 276729|0521795028|          6|
-61:	    | 276733|2080674722|          0|
-62:	    | 276736|3257224281|          8|
-63:	    | 276737|0600570967|          6|
-64:	    | 276744|038550120X|          7|
-65:	    | 276745| 342310538|         10|
-66:	    | 276746|0425115801|          0|
-67:	    | 276746|0449006522|          0|
-68:	    | 276746|0553561618|          0|
-69:	    | 276746|055356451X|          0|
-70:	    | 276746|0786013990|          0|
-71:	    | 276746|0786014512|          0|
-72:	    | 276747|0060517794|          9|
-73:	    | 276747|0451192001|          0|
-74:	    | 276747|0609801279|          0|
-75:	    | 276747|0671537458|          9|
-76:	    +-------+----------+-----------+
-77:	    only showing top 20 rows
-78:	
-79:	
-80:	DatasetPrepareTest > [2] dataset/Book-Crossing/BX-Book-Ratings.csv, false PASSED 
-81:	⋮
-82:	- 생략 - 
-83:	⋮
+PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.bookCrossingDataset
+⋮     
+ 생략 -
+⋮     
+DatasetPrepareTest > bookCrossingDataset(String) > [1] dataset/Book-Crossing/BX-Books.csv STANDARD_OUT
+    [INFO ] c.r.r.test.AbstractSparkTests.setUp 130 spark.version: 3.5.0 core: 8 02.DatasetPrepareTest
+    [INFO ] c.r.r.e.ch02.DatasetPrepareTest.bookCrossingDataset 145 count: 271379
+    root
+     |-- ISBN: string (nullable = true)
+     |-- Book-Title: string (nullable = true)
+     |-- Book-Author: string (nullable = true)
+     |-- Year-Of-Publication: integer (nullable = true)
+     |-- Publisher: string (nullable = true)
+     |-- Image-URL-S: string (nullable = true)
+     |-- Image-URL-M: string (nullable = true)
+     |-- Image-URL-L: string (nullable = true)
+
+    +----------+--------------------+--------------------+-------------------+--------------------+--------------------+--------------------+--------------------+
+    |      ISBN|          Book-Title|         Book-Author|Year-Of-Publication|           Publisher|         Image-URL-S|         Image-URL-M|         Image-URL-L|
+    +----------+--------------------+--------------------+-------------------+--------------------+--------------------+--------------------+--------------------+
+    |0195153448| Classical Mythology|  Mark P. O. Morford|               2002|Oxford University...|http://images.ama...|http://images.ama...|http://images.ama...|
+    |0002005018|        Clara Callan|Richard Bruce Wright|               2001|HarperFlamingo Ca...|http://images.ama...|http://images.ama...|http://images.ama...|
+    |0060973129|Decision in Normandy|        Carlo D'Este|               1991|     HarperPerennial|http://images.ama...|http://images.ama...|http://images.ama...|
+    |0374157065|Flu: The Story of...|    Gina Bari Kolata|               1999|Farrar Straus Giroux|http://images.ama...|http://images.ama...|http://images.ama...|
+    |0393045218|The Mummies of Ur...|     E. J. W. Barber|               1999|W. W. Norton &amp...|http://images.ama...|http://images.ama...|http://images.ama...|
+    |0399135782|The Kitchen God's...|             Amy Tan|               1991|    Putnam Pub Group|http://images.ama...|http://images.ama...|http://images.ama...|
+    |0425176428|What If?: The Wor...|       Robert Cowley|               2000|Berkley Publishin...|http://images.ama...|http://images.ama...|http://images.ama...|
+    |0671870432|     PLEADING GUILTY|         Scott Turow|               1993|          Audioworks|http://images.ama...|http://images.ama...|http://images.ama...|
+    |0679425608|Under the Black F...|     David Cordingly|               1996|        Random House|http://images.ama...|http://images.ama...|http://images.ama...|
+    |074322678X|Where You'll Find...|         Ann Beattie|               2002|            Scribner|http://images.ama...|http://images.ama...|http://images.ama...|
+    |0771074670|Nights Below Stat...|David Adams Richards|               1988|     Emblem Editions|http://images.ama...|http://images.ama...|http://images.ama...|
+    |080652121X|Hitler's Secret B...|          Adam Lebor|               2000|       Citadel Press|http://images.ama...|http://images.ama...|http://images.ama...|
+    |0887841740|  The Middle Stories|         Sheila Heti|               2004|House of Anansi P...|http://images.ama...|http://images.ama...|http://images.ama...|
+    |1552041778|            Jane Doe|        R. J. Kaiser|               1999|          Mira Books|http://images.ama...|http://images.ama...|http://images.ama...|
+    |1558746218|A Second Chicken ...|       Jack Canfield|               1998|Health Communicat...|http://images.ama...|http://images.ama...|http://images.ama...|
+    |1567407781|The Witchfinder (...|   Loren D. Estleman|               1998|Brilliance Audio ...|http://images.ama...|http://images.ama...|http://images.ama...|
+    |1575663937|More Cunning Than...|  Robert Hendrickson|               1999|Kensington Publis...|http://images.ama...|http://images.ama...|http://images.ama...|
+    |1881320189|Goodbye to the Bu...|        Julia Oliver|               1994|      River City Pub|http://images.ama...|http://images.ama...|http://images.ama...|
+    |0440234743|       The Testament|        John Grisham|               1999|                Dell|http://images.ama...|http://images.ama...|http://images.ama...|
+    |0452264464|Beloved (Plume Co...|       Toni Morrison|               1994|               Plume|http://images.ama...|http://images.ama...|http://images.ama...|
+    +----------+--------------------+--------------------+-------------------+--------------------+--------------------+--------------------+--------------------+
+    only showing top 20 rows
+
+
+DatasetPrepareTest > bookCrossingDataset(String) > [1] dataset/Book-Crossing/BX-Books.csv PASSED
+
+DatasetPrepareTest > bookCrossingDataset(String) > [2] dataset/Book-Crossing/BX-Book-Ratings.csv STANDARD_OUT
+    [WARN ] c.r.r.test.AbstractSparkTests.setUp 79 Problems running Hadoop on Windows
+    Unable to find native drivers in HADOOP_HOME. Please, refer to <a href=\"https://wiki.apache.org/hadoop/WindowsProblems\">Hadoop Wiki</a> for more details.
+    Apache Spark uses Hadoop’s libraries for distributed data processing tasks. If Spark cannot find these libraries, it will fail to initialize the Spark Context.
+    [INFO ] c.r.r.test.AbstractSparkTests.setUp 130 spark.version: 3.5.0 core: 8
+    [INFO ] c.r.r.e.ch02.DatasetPrepareTest.bookCrossingDataset 145 count: 433671
+    root
+     |-- User-ID: long (nullable = true)
+     |-- ISBN: string (nullable = true)
+     |-- Book-Rating: double (nullable = true)
+
+    +-------+----------+-----------+
+    |User-ID|      ISBN|Book-Rating|
+    +-------+----------+-----------+
+    | 276726|0155061224|        5.0|
+    | 276729|052165615X|        3.0|
+    | 276729|0521795028|        6.0|
+    | 276736|3257224281|        8.0|
+    | 276737|0600570967|        6.0|
+    | 276744|038550120X|        7.0|
+    | 276745| 342310538|       10.0|
+    | 276747|0060517794|        9.0|
+    | 276747|0671537458|        9.0|
+    | 276747|0679776818|        8.0|
+    | 276747|0943066433|        7.0|
+    | 276747|1885408226|        7.0|
+    | 276748|0747558167|        6.0|
+    | 276751|3596218098|        8.0|
+    | 276754|0684867621|        8.0|
+    | 276755|0451166892|        5.0|
+    | 276760|8440682697|       10.0|
+    | 276762|0380711524|        5.0|
+    | 276762|3453092007|        8.0|
+    | 276762|3453213025|        3.0|
+    +-------+----------+-----------+
+    only showing top 20 rows
+
+
+DatasetPrepareTest > bookCrossingDataset(String) > [2] dataset/Book-Crossing/BX-Book-Ratings.csv PASSED
+⋮     
+ 생략 -
+⋮  
 ```
 
 이 실행 결과에서 볼 수 있듯이 설정한 테스트 인자 목록에 따라 예상대로 테스트 케이스가 성공적으로 종료(PASSED)되었음을 확인할 수 있습니다.
@@ -398,48 +403,46 @@ PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests 
 02:	if (!require('dlookr')) install.packages('dlookr'); library('dlookr')
 03:	if (!require('dplyr')) install.packages('dplyr'); library('dplyr')  # alternative installation of the %>%
 04:	
-05:	
-06:	filePath <- file.path("C:/r4tings/r4tings-recommender/dataset")
-07:	list.files(filePath)
-08:	setwd(filePath)
-09:	
-10:	
+05:	filePath <- file.path("C:/r4tings/r4tings-recommender/dataset")
+06:	list.files(filePath)
+07:	setwd(filePath)
+08:	
+09:	#########################
+10:	# Book-Crossing dataset # 
 11:	#########################
-12:	# Book-Crossing dataset # 
-13:	########################
-14:	
-15:	system.time(
-16:	  bx_books.dt <-
-17:	    fread(
-18:	      "Book-Crossing/BX-Books.csv",
-19:	      verbose = FALSE,
-20:	      encoding = "UTF-8"
-21:	    )
-22:	)
+12:	
+13:	system.time(
+14:	  bx_books.dt <-
+15:	    fread(
+16:	      "Book-Crossing/BX-Books.csv",
+17:	      verbose = FALSE,
+18:	      encoding = "UTF-8"
+19:	    )
+20:	)
+21:	
+22:	bx_books.dt
 23:	
-24:	bx_books.dt
+24:	dlookr::diagnose(bx_books.dt)
 25:	
-26:	dlookr::diagnose(bx_books.dt)
+26:	# bx_books.dt %>% diagnose_report(output_format = "html")
 27:	
-28:	# bx_books.dt %>% diagnose_report(output_format = "html")
-29:	
-30:	system.time(
-31:	  bx_ratings.dt <-
-32:	    fread(
-33:	      "Book-Crossing/BX-Book-Ratings.csv",
-34:	      verbose = FALSE,
-35:	      encoding = "UTF-8"
-36:	    )
-37:	)
+28:	system.time(
+29:	  bx_ratings.dt <-
+30:	    fread(
+31:	      "Book-Crossing/BX-Book-Ratings.csv",
+32:	      verbose = FALSE,
+33:	      encoding = "UTF-8"
+34:	    )
+35:	)
+36:	
+37:	bx_ratings.dt
 38:	
-39:	bx_ratings.dt
+39:	dlookr::diagnose(bx_ratings.dt)
 40:	
-41:	dlookr::diagnose(bx_ratings.dt)
-42:	
-43:	# bx_ratings.dt %>% diagnose_report(output_format = "html")
+41:	# bx_ratings.dt %>% diagnose_report(output_format = "html")
+42:	⋮
+43:	- 생략 - 
 44:	⋮
-45:	- 생략 - 
-46:	⋮
 ```
 
 이 R 스크립트는 데이터 파일을 읽어 들이고 데이터를 확인하기 위한 방법을 설명합니다. 소스 코드에서 볼 수 있듯이 기본 흐름은 매우 단순합니다. 먼저 ❶ data.table 패키지의 fread 함수를 이용하여 CSV 유형의 도서 데이터를 읽어 들이고(15행) ❷ 읽어 들인 평점 데이터를 출력합니다(24행). 다음으로 ❸ 도서 데이터를 전달하여 dlookr 패키지의 diagnose 함수를 사용하여 변수의 타입, 결측값, 고유값을 출력합니다(18행). 도서-평점 데이터(❹❺❻)도 같은 방식으로 결과를 확인합니다.
@@ -447,118 +450,160 @@ PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests 
 R 스크립트를 실행 후 출력된 결과는 다음과 같습니다.
 
 ```r
-01:	>
-02:	> if (!require('data.table')) install.packages('data.table'); library('data.table')
-03:	> if (!require('dlookr')) install.packages('dlookr'); library('dlookr')
-04:	> if (!require('dplyr')) install.packages('dplyr'); library('dplyr')  # alternative installation of the %>%
-05:	>
-06:	>
-07:	> filePath <- file.path("C:/r4tings/r4tings-recommender/dataset")
-08:	> list.files(filePath)
-09:	[1] "Book-Crossing" "MovieLens"     "r4tings"
-10:	> setwd(filePath)
-11:	>
-12:	>
-13:	> #########################
-14:	> # Book-Crossing dataset # 
-15:	> ########################
-16:	>
-17:	> system.time(
-18:	+   bx_books.dt <-
-19:	+     fread(
-20:	+       "Book-Crossing/BX-Books.csv",
-21:	+       verbose = FALSE,
-22:	+       encoding = "UTF-8"
-23:	+     )
-24:	+ )
-25:	 사용자  시스템 elapsed
-26:	   0.67    0.02    0.59
-27:	Warning message:
-28:	In fread("Book-Crossing/BX-Books.csv", verbose = FALSE, encoding = "UTF-8") :
-29:	  Found and resolved improper quoting out-of-sample. First healed line 815: <<"0140292918";"Of Mice and Men (Steinbeck \"Essentials\")";"John Steinbeck";"2001";"Penguin Books Ltd";"http://images.amazon.com/images/P/0140292918.01.THUMBZZZ.jpg";"http://images.amazon.com/images/P/0140292918.01.MZZZZZZZ.jpg";"http://images.amazon.com/images/P/0140292918.01.LZZZZZZZ.jpg">>. If the fields are not quoted (e.g. field separator does not appear within any field), try quote="" to avoid this warning.
-30:	>
-31:	> bx_books.dt
-32:	              ISBN                                                                                                                     Book-Title
-33:	     1: 0195153448                                                                                                            Classical Mythology
-34:	     2: 0002005018                                                                                                                   Clara Callan
-35:	     3: 0060973129                                                                                                           Decision in Normandy
-36:	     4: 0374157065                             Flu: The Story of the Great Influenza Pandemic of 1918 and the Search for the Virus That Caused It
-37:	     5: 0393045218                                                                                                         The Mummies of Urumchi
-38:	    ---
-39:	271375: 0440400988                                                                                                     There's a Bat in Bunk Five
-40:	271376: 0525447644                                                                                                        From One to One Hundred
-41:	271377: 006008667X                                                                  Lily Dale : The True Story of the Town that Talks to the Dead
-42:	271378: 0192126040                                                                                                    Republic (World's Classics)
-43:	271379: 0767409752 A Guided Tour of Rene Descartes' Meditations on First Philosophy with Complete Translations of the Meditations by Ronald Rubin
-44:	                 Book-Author Year-Of-Publication                                        Publisher                                                  Image-URL-S
-45:	     1:   Mark P. O. Morford                2002                          Oxford University Press http://images.amazon.com/images/P/0195153448.01.THUMBZZZ.jpg
-46:	     2: Richard Bruce Wright                2001                            HarperFlamingo Canada http://images.amazon.com/images/P/0002005018.01.THUMBZZZ.jpg
-47:	     3:         Carlo D'Este                1991                                  HarperPerennial http://images.amazon.com/images/P/0060973129.01.THUMBZZZ.jpg
-48:	     4:     Gina Bari Kolata                1999                             Farrar Straus Giroux http://images.amazon.com/images/P/0374157065.01.THUMBZZZ.jpg
-49:	     5:      E. J. W. Barber                1999                       W. W. Norton &amp; Company http://images.amazon.com/images/P/0393045218.01.THUMBZZZ.jpg
-50:	    ---
-51:	271375:       Paula Danziger                1988                  Random House Childrens Pub (Mm) http://images.amazon.com/images/P/0440400988.01.THUMBZZZ.jpg
-52:	271376:           Teri Sloat                1991                                     Dutton Books http://images.amazon.com/images/P/0525447644.01.THUMBZZZ.jpg
-53:	271377:     Christine Wicker                2004                               HarperSanFrancisco http://images.amazon.com/images/P/006008667X.01.THUMBZZZ.jpg
-54:	271378:                Plato                1996                          Oxford University Press http://images.amazon.com/images/P/0192126040.01.THUMBZZZ.jpg
-55:	271379:  Christopher  Biffle                2000 McGraw-Hill Humanities/Social Sciences/Languages http://images.amazon.com/images/P/0767409752.01.THUMBZZZ.jpg
-56:	                                                         Image-URL-M                                                  Image-URL-L
-57:	     1: http://images.amazon.com/images/P/0195153448.01.MZZZZZZZ.jpg http://images.amazon.com/images/P/0195153448.01.LZZZZZZZ.jpg
-58:	     2: http://images.amazon.com/images/P/0002005018.01.MZZZZZZZ.jpg http://images.amazon.com/images/P/0002005018.01.LZZZZZZZ.jpg
-59:	     3: http://images.amazon.com/images/P/0060973129.01.MZZZZZZZ.jpg http://images.amazon.com/images/P/0060973129.01.LZZZZZZZ.jpg
-60:	     4: http://images.amazon.com/images/P/0374157065.01.MZZZZZZZ.jpg http://images.amazon.com/images/P/0374157065.01.LZZZZZZZ.jpg
-61:	     5: http://images.amazon.com/images/P/0393045218.01.MZZZZZZZ.jpg http://images.amazon.com/images/P/0393045218.01.LZZZZZZZ.jpg
-62:	    ---
-63:	271375: http://images.amazon.com/images/P/0440400988.01.MZZZZZZZ.jpg http://images.amazon.com/images/P/0440400988.01.LZZZZZZZ.jpg
-64:	271376: http://images.amazon.com/images/P/0525447644.01.MZZZZZZZ.jpg http://images.amazon.com/images/P/0525447644.01.LZZZZZZZ.jpg
-65:	271377: http://images.amazon.com/images/P/006008667X.01.MZZZZZZZ.jpg http://images.amazon.com/images/P/006008667X.01.LZZZZZZZ.jpg
-66:	271378: http://images.amazon.com/images/P/0192126040.01.MZZZZZZZ.jpg http://images.amazon.com/images/P/0192126040.01.LZZZZZZZ.jpg
-67:	271379: http://images.amazon.com/images/P/0767409752.01.MZZZZZZZ.jpg http://images.amazon.com/images/P/0767409752.01.LZZZZZZZ.jpg
-68:	>
-69:	> dlookr::diagnose(bx_books.dt)
-70:	# A tibble: 8 x 6
-71:	  variables           types     missing_count missing_percent unique_count unique_rate
-72:	  <chr>               <chr>             <int>           <dbl>        <int>       <dbl>
-73:	1 ISBN                character             0               0       271379    1
-74:	2 Book-Title          character             0               0       242154    0.892
-75:	3 Book-Author         character             0               0       102028    0.376
-76:	4 Year-Of-Publication integer               0               0          116    0.000427
-77:	5 Publisher           character             0               0        16807    0.0619
-78:	6 Image-URL-S         character             0               0       271063    0.999
-79:	7 Image-URL-M         character             0               0       271063    0.999
-80:	8 Image-URL-L         character             0               0       271063    0.999
-81:	>
-82:	> # bx_books.dt %>% diagnose_report(output_format = "html")
-83:	>
-84:	> system.time(
-85:	+   bx_ratings.dt <-
-86:	+     fread(
-87:	+       "Book-Crossing/BX-Book-Ratings.csv",
-88:	+       verbose = FALSE,
-89:	+       encoding = "UTF-8"
-90:	+     )
-91:	+ )
-92:	 사용자  시스템 elapsed
-93:	   0.42    0.00    0.33
-94:	Warning message:
-95:	In fread("Book-Crossing/BX-Book-Ratings.csv", verbose = FALSE, encoding = "UTF-8") :
-96:	  Found and resolved improper quoting out-of-sample. First healed line 21689: <<"4377";"\"0210000010";"8">>. If the fields are not quoted (e.g. field separator does not appear within any field), try quote="" to avoid this warning.
-97:	>
-98:	> bx_ratings.dt
-99:	         User-ID        ISBN Book-Rating
-100:	      1:  276725  034545104X           0
-101:	      2:  276726  0155061224           5
-102:	      3:  276727  0446520802           0
-103:	      4:  276729  052165615X           3
-104:	# A tibble: 3 x 6
-105:	  variables types     missing_count missing_percent unique_count unique_rate
-106:	  <chr>     <chr>             <int>           <dbl>        <int>       <dbl>
-107:	1 movieId   integer               0               0        58098      1
-108:	2 title     character             0               0        58020      0.999
-109:	3 genres    character             0               0         1643      0.0283
-110:	>
-111:	> # ml_movies.dt %>% diagnose_report(output_format = "html")
-112:	>
+> if (!require('data.table')) install.packages('data.table'); library('data.table')
+> if (!require('dlookr')) install.packages('dlookr'); library('dlookr')
+> if (!require('dplyr')) install.packages('dplyr'); library('dplyr')  # alternative installation of the %>%
+> 
+> filePath <- file.path("C:/r4tings/r4tings-recommender/dataset")
+> list.files(filePath)
+[1] "Book-Crossing" "MovieLens"     "r4tings"      
+> setwd(filePath)
+> 
+> #########################
+> # Book-Crossing dataset # 
+> #########################
+> 
+> system.time(
++   bx_books.dt <-
++     fread(
++       "Book-Crossing/BX-Books.csv",
++       verbose = FALSE,
++       encoding = "UTF-8"
++     )
++ )
+ 사용자  시스템 elapsed 
+   0.84    0.02    0.64 
+Warning message:
+In fread("Book-Crossing/BX-Books.csv", verbose = FALSE, encoding = "UTF-8") :
+  Found and resolved improper quoting out-of-sample. First healed line 815: <<"0140292918";"Of Mice and Men (Steinbeck \"Essentials\")";"John Steinbeck";"2001";"Penguin Books Ltd";"http://images.amazon.com/images/P/0140292918.01.THUMBZZZ.jpg";"http://images.amazon.com/images/P/0140292918.01.MZZZZZZZ.jpg";"http://images.amazon.com/images/P/0140292918.01.LZZZZZZZ.jpg">>. If the fields are not quoted (e.g. field separator does not appear within any field), try quote="" to avoid this warning.
+> 
+> bx_books.dt
+              ISBN
+     1: 0195153448
+     2: 0002005018
+     3: 0060973129
+     4: 0374157065
+     5: 0393045218
+    ---           
+271375: 0440400988
+271376: 0525447644
+271377: 006008667X
+271378: 0192126040
+271379: 0767409752
+                                                                                                                            Book-Title
+     1:                                                                                                            Classical Mythology
+     2:                                                                                                                   Clara Callan
+     3:                                                                                                           Decision in Normandy
+     4:                             Flu: The Story of the Great Influenza Pandemic of 1918 and the Search for the Virus That Caused It
+     5:                                                                                                         The Mummies of Urumchi
+    ---                                                                                                                               
+271375:                                                                                                     There's a Bat in Bunk Five
+271376:                                                                                                        From One to One Hundred
+271377:                                                                  Lily Dale : The True Story of the Town that Talks to the Dead
+271378:                                                                                                    Republic (World's Classics)
+271379: A Guided Tour of Rene Descartes' Meditations on First Philosophy with Complete Translations of the Meditations by Ronald Rubin
+                 Book-Author Year-Of-Publication                                        Publisher
+     1:   Mark P. O. Morford                2002                          Oxford University Press
+     2: Richard Bruce Wright                2001                            HarperFlamingo Canada
+     3:         Carlo D'Este                1991                                  HarperPerennial
+     4:     Gina Bari Kolata                1999                             Farrar Straus Giroux
+     5:      E. J. W. Barber                1999                       W. W. Norton &amp; Company
+    ---                                                                                          
+271375:       Paula Danziger                1988                  Random House Childrens Pub (Mm)
+271376:           Teri Sloat                1991                                     Dutton Books
+271377:     Christine Wicker                2004                               HarperSanFrancisco
+271378:                Plato                1996                          Oxford University Press
+271379:  Christopher  Biffle                2000 McGraw-Hill Humanities/Social Sciences/Languages
+                                                         Image-URL-S
+     1: http://images.amazon.com/images/P/0195153448.01.THUMBZZZ.jpg
+     2: http://images.amazon.com/images/P/0002005018.01.THUMBZZZ.jpg
+     3: http://images.amazon.com/images/P/0060973129.01.THUMBZZZ.jpg
+     4: http://images.amazon.com/images/P/0374157065.01.THUMBZZZ.jpg
+     5: http://images.amazon.com/images/P/0393045218.01.THUMBZZZ.jpg
+    ---                                                             
+271375: http://images.amazon.com/images/P/0440400988.01.THUMBZZZ.jpg
+271376: http://images.amazon.com/images/P/0525447644.01.THUMBZZZ.jpg
+271377: http://images.amazon.com/images/P/006008667X.01.THUMBZZZ.jpg
+271378: http://images.amazon.com/images/P/0192126040.01.THUMBZZZ.jpg
+271379: http://images.amazon.com/images/P/0767409752.01.THUMBZZZ.jpg
+                                                         Image-URL-M
+     1: http://images.amazon.com/images/P/0195153448.01.MZZZZZZZ.jpg
+     2: http://images.amazon.com/images/P/0002005018.01.MZZZZZZZ.jpg
+     3: http://images.amazon.com/images/P/0060973129.01.MZZZZZZZ.jpg
+     4: http://images.amazon.com/images/P/0374157065.01.MZZZZZZZ.jpg
+     5: http://images.amazon.com/images/P/0393045218.01.MZZZZZZZ.jpg
+    ---                                                             
+271375: http://images.amazon.com/images/P/0440400988.01.MZZZZZZZ.jpg
+271376: http://images.amazon.com/images/P/0525447644.01.MZZZZZZZ.jpg
+271377: http://images.amazon.com/images/P/006008667X.01.MZZZZZZZ.jpg
+271378: http://images.amazon.com/images/P/0192126040.01.MZZZZZZZ.jpg
+271379: http://images.amazon.com/images/P/0767409752.01.MZZZZZZZ.jpg
+                                                         Image-URL-L
+     1: http://images.amazon.com/images/P/0195153448.01.LZZZZZZZ.jpg
+     2: http://images.amazon.com/images/P/0002005018.01.LZZZZZZZ.jpg
+     3: http://images.amazon.com/images/P/0060973129.01.LZZZZZZZ.jpg
+     4: http://images.amazon.com/images/P/0374157065.01.LZZZZZZZ.jpg
+     5: http://images.amazon.com/images/P/0393045218.01.LZZZZZZZ.jpg
+    ---                                                             
+271375: http://images.amazon.com/images/P/0440400988.01.LZZZZZZZ.jpg
+271376: http://images.amazon.com/images/P/0525447644.01.LZZZZZZZ.jpg
+271377: http://images.amazon.com/images/P/006008667X.01.LZZZZZZZ.jpg
+271378: http://images.amazon.com/images/P/0192126040.01.LZZZZZZZ.jpg
+271379: http://images.amazon.com/images/P/0767409752.01.LZZZZZZZ.jpg
+> 
+> dlookr::diagnose(bx_books.dt)
+# A tibble: 8 x 6
+  variables           types     missing_count missing_percent unique_count unique_rate
+  <chr>               <chr>             <int>           <dbl>        <int>       <dbl>
+1 ISBN                character             0               0       271379    1       
+2 Book-Title          character             0               0       242154    0.892   
+3 Book-Author         character             0               0       102028    0.376   
+4 Year-Of-Publication integer               0               0          116    0.000427
+5 Publisher           character             0               0        16807    0.0619  
+6 Image-URL-S         character             0               0       271063    0.999   
+7 Image-URL-M         character             0               0       271063    0.999   
+8 Image-URL-L         character             0               0       271063    0.999   
+> 
+> # bx_books.dt %>% diagnose_report(output_format = "html")
+> 
+> system.time(
++   bx_ratings.dt <-
++     fread(
++       "Book-Crossing/BX-Book-Ratings.csv",
++       verbose = FALSE,
++       encoding = "UTF-8"
++     )
++ )
+ 사용자  시스템 elapsed 
+   0.61    0.00    0.45 
+Warning message:
+In fread("Book-Crossing/BX-Book-Ratings.csv", verbose = FALSE, encoding = "UTF-8") :
+  Found and resolved improper quoting out-of-sample. First healed line 21689: <<"4377";"\"0210000010";"8">>. If the fields are not quoted (e.g. field separator does not appear within any field), try quote="" to avoid this warning.
+> 
+> bx_ratings.dt
+         User-ID        ISBN Book-Rating
+      1:  276725  034545104X           0
+      2:  276726  0155061224           5
+      3:  276727  0446520802           0
+      4:  276729  052165615X           3
+      5:  276729  0521795028           6
+     ---                                
+1149776:  276704  1563526298           9
+1149777:  276706  0679447156           0
+1149778:  276709  0515107662          10
+1149779:  276721  0590442449          10
+1149780:  276723 05162443314           8
+> 
+> dlookr::diagnose(bx_ratings.dt)
+# A tibble: 3 x 6
+  variables   types     missing_count missing_percent unique_count unique_rate
+  <chr>       <chr>             <int>           <dbl>        <int>       <dbl>
+1 User-ID     integer               0               0       105283  0.0916    
+2 ISBN        character             0               0       340556  0.296     
+3 Book-Rating integer               0               0           11  0.00000957
+> 
+> # bx_ratings.dt %>% diagnose_report(output_format = "html")
+>
 ```
 
 이 실행 결과에서 볼 수 있듯이 ❶ CSV 유형의 아이템 데이터를 읽어 들인 경과시간, ❷ 읽어 들인 도서 데이터의 출력 결과, ❸ 도서 데이터의 품질 진단 결과를 확인할 수 있습니다. 도서-평점 데이터도 같은 방식으로 확인합니다.
