@@ -184,9 +184,15 @@ DatasetPrepareTest.java
 ```
 @ParameterizedTest
 @CsvSource({
+<<<<<<< HEAD
   "dataset/MovieLens/ml-latest/movies.csv , false",
   "dataset/MovieLens/ml-latest/ratings.csv, false",
   "dataset/MovieLens/ml-latest/tags.csv   , false",
+=======
+  "dataset/MovieLens/ml-latest/movies.csv ,",
+  "dataset/MovieLens/ml-latest/ratings.csv,",
+  "dataset/MovieLens/ml-latest/tags.csv   ,",
+>>>>>>> ec0b4070ed2cd71f74eeef65b33112c45474308f
 })
 ```
 
@@ -199,8 +205,6 @@ DatasetPrepareTest.java
 | dataset/MovieLens/ml-latest/movies.csv  | false             |
 | dataset/MovieLens/ml-latest/ratings.csv | false             |
 | dataset/MovieLens/ml-latest/tags.csv    | false             |
-
-
 
 예제 코드를 실행 후 출력된 결과 중 주요 부분은 다음과 같습니다.
 
