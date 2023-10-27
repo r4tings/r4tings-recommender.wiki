@@ -136,13 +136,13 @@ DatasetPrepareTest.java
 32:	    assertTrue(destination.exists());
 33:	  }
 34:	
-35:	  // @Disabled
+35:	// @Disabled
 36:	  @ParameterizedTest
 37:	  @CsvSource({
-38:	    "dataset/Book-Crossing/BX-Books.csv       ,",
-39:	    "dataset/Book-Crossing/BX-Book-Ratings.csv,",
+38:	    "dataset/Book-Crossing/BX-Books.csv       , true",
+39:	    "dataset/Book-Crossing/BX-Book-Ratings.csv, true",
 40:	  })
-41:	  public void bookCrossingDataset(@ConvertPathString String path) {
+41:	  public void bookCrossingDataset(@ConvertPathString String path, Boolean parquetSave) {
 42:	
 43:	    Map<String, String> options =
 44:	        Stream.of(
@@ -190,18 +190,16 @@ DatasetPrepareTest.java
 86:	    csvDS.schema().printTreeString();
 87:	    csvDS.show();
 88:	
-89:	    String parquetPath = path.replace("csv", "parquet");
-90:	
-91:	    log.info("\n[{}]\n[{}]", path, parquetPath);
-92:	
-93:	    csvDS.repartition(1).write().mode(SaveMode.Overwrite).parquet(parquetPath);
-94:	
-95:	    assertEquals(0, csvDS.except(spark.read().load(parquetPath)).count());
-96:	  }
+89:	    if (parquetSave) {
+90:	      String parquetPath = path.replace("csv", "parquet");
+91:	      csvDS.repartition(1).write().mode(SaveMode.Overwrite).parquet(parquetPath);
+92:	      assertEquals(0, csvDS.except(spark.read().load(parquetPath)).count());
+93:	    }
+94:	  } 
+95:	⋮
+96:	- 생략 - 
 97:	⋮
-98:	- 생략 - 
-99:	⋮
-100:	}
+98:	}
 ```
 
 소스 코드에서 볼 수 있듯이 대부분의 코드는 테스트를 처리하기 위한 것으로 기본 흐름은 매우 단순합니다. downloadPublicDatasets 테스트 메서드는 ❶ 데이터셋을 내려받고 압축 해제를 한 번만 실행할 예정으로 실행 후에는 \@Disabled 어노테이션을 주석 처리할 것입니다(29행). 먼저 ❷ 매개변수를 바꿔가면서 실행하고 결과를 확인하기 위한 CSV 형식의 인자 목록을 설정합니다(31\~34행). ❸ URL을 통해 내려받은 파일을 비교 확인합니다(42\~43행). ❹ 내려받은 파일의 압축을 해제합니다.
@@ -349,9 +347,6 @@ DatasetPrepareTest > bookCrossingDataset(String) > [1] dataset/Book-Crossing/BX-
 DatasetPrepareTest > bookCrossingDataset(String) > [1] dataset/Book-Crossing/BX-Books.csv PASSED
 
 DatasetPrepareTest > bookCrossingDataset(String) > [2] dataset/Book-Crossing/BX-Book-Ratings.csv STANDARD_OUT
-    [WARN ] c.r.r.test.AbstractSparkTests.setUp 79 Problems running Hadoop on Windows
-    Unable to find native drivers in HADOOP_HOME. Please, refer to <a href="https://wiki.apache.org/hadoop/WindowsProblems">Hadoop Wiki</a> for more details.
-    Apache Spark uses Hadoop’s libraries for distributed data processing tasks. If Spark cannot find these libraries, it will fail to initialize the Spark Context.
     [INFO ] c.r.r.test.AbstractSparkTests.setUp 130 spark.version: 3.5.0 core: 8
     [INFO ] c.r.r.e.ch02.DatasetPrepareTest.bookCrossingDataset 145 count: 433671
     root

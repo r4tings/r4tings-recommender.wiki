@@ -105,8 +105,8 @@ userId,movieId,tag,timestamp
 
 | 명칭       | 속성      | 유형      | 결측치(n) | 결측치(%) | 고유치(n) | 고유치(n/N) |
 |------------|-----------|-----------|-----------|-----------|-----------|-------------|
-| 출판사     | userId    | integer   | 0         | 0         | 19325     | 0.017       |
-| 사용자ID   | movieId   | integer   | 0         | 0         | 45981     | 0.041       |
+| 사용자ID     | userId    | integer   | 0         | 0         | 19325     | 0.017       |
+| 영화ID   | movieId   | integer   | 0         | 0         | 45981     | 0.041       |
 | 태그       | tag       | character | 16        | 0         | 74712     | 0.067       |
 | 타임스탬프 | timestamp | integer   | 0         | 0         | 911869    | 0.822       |
 
@@ -119,7 +119,7 @@ userId,movieId,tag,timestamp
 
 여기에서는 데이터 파일을 읽어 들여 확인하기 위해 JUnit으로 작성된 예제 클래스의 소스 코드를 살펴봅니다. 다음은 예제 데이터셋을 확인하기 위한 DatasetPrepareTest 테스트 클래스의 movieLensDataset 테스트 메서드입니다.
 
-DatasetPrepareTest**.java**
+DatasetPrepareTest.java
 
 ```java
 01:	package com.r4tings.recommender.examples.ch02;
@@ -129,16 +129,16 @@ DatasetPrepareTest**.java**
 05:	@Slf4j
 06:	public class DatasetPrepareTest extends AbstractSparkTests {
 07:	⋮
-08:	- 생략 -
-            09:	⋮
-10:	  // @Disabled
+08:	- 생략 - 
+09:	⋮
+10:	// @Disabled
 11:	  @ParameterizedTest
 12:	  @CsvSource({
-13:	    "dataset/MovieLens/ml-latest/movies.csv ,",
-14:	    "dataset/MovieLens/ml-latest/ratings.csv,",
-15:	    "dataset/MovieLens/ml-latest/tags.csv   ,",
+13:	    "dataset/MovieLens/ml-latest/movies.csv , false",
+14:	    "dataset/MovieLens/ml-latest/ratings.csv, false",
+15:	    "dataset/MovieLens/ml-latest/tags.csv   , false",
 16:	  })
-17:	  public void movieLensDataset(@ConvertPathString String path) {
+17:	  public void movieLensDataset(@ConvertPathString String path, Boolean parquetSave) {
 18:	
 19:	    Map<String, String> options =
 20:	        Stream.of(
@@ -155,14 +155,14 @@ DatasetPrepareTest**.java**
 31:	    csvDS.schema().printTreeString();
 32:	    csvDS.show();
 33:	
-34:	    String parquetPath = path.replace("csv", "parquet");
-35:	
-36:	    csvDS.repartition(1).write().mode(SaveMode.Overwrite).parquet(parquetPath);
-37:	
-38:	    assertEquals(0, csvDS.except(spark.read().load(parquetPath)).count());
+34:	    if (parquetSave) {
+35:	      String parquetPath = path.replace("csv", "parquet");
+36:	      csvDS.repartition(1).write().mode(SaveMode.Overwrite).parquet(parquetPath);
+37:	      assertEquals(0, csvDS.except(spark.read().load(parquetPath)).count());
+38:	    }
 39:	  }
 40:	⋮
-41:	- 생략 -
+41:	- 생략 - 
 42:	⋮
 43:	}
 ```
@@ -184,9 +184,9 @@ DatasetPrepareTest**.java**
 ```
 @ParameterizedTest
 @CsvSource({
-  "dataset/MovieLens/ml-latest/movies.csv , true",
-  "dataset/MovieLens/ml-latest/ratings.csv, true",
-  "dataset/MovieLens/ml-latest/tags.csv   , true",
+  "dataset/MovieLens/ml-latest/movies.csv , false",
+  "dataset/MovieLens/ml-latest/ratings.csv, false",
+  "dataset/MovieLens/ml-latest/tags.csv   , false",
 })
 ```
 
@@ -196,132 +196,102 @@ DatasetPrepareTest**.java**
 
 | CSV 파일 경로                           | Parquet 저장 여부 |
 |-----------------------------------------|-------------------|
-| dataset/MovieLens/ml-latest/movies.csv  | true              |
-| dataset/MovieLens/ml-latest/ratings.csv | true              |
-| dataset/MovieLens/ml-latest/tags.csv    | true              |
+| dataset/MovieLens/ml-latest/movies.csv  | false             |
+| dataset/MovieLens/ml-latest/ratings.csv | false             |
+| dataset/MovieLens/ml-latest/tags.csv    | false             |
+
 
 
 예제 코드를 실행 후 출력된 결과 중 주요 부분은 다음과 같습니다.
 
 ```
-01:	PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.movieLensDataset
-02:	⋮
-03:	- 생략 - 
-04:	⋮
-05:	DatasetPrepareTest > [1] dataset/MovieLens/ml-latest/movies.csv, false STANDARD_OUT
-06:	    [INFO ] c.r.r.examples.ch02.DatasetPrepareTest.movieLensDataset 99 count: 58098
-07:	    root
-08:	     |-- movieId: integer (nullable = true)
-09:	     |-- title: string (nullable = true)
-10:	     |-- genres: string (nullable = true)
-11:	
-12:	    +-------+--------------------+--------------------+
-13:	    |movieId|               title|              genres|
-14:	    +-------+--------------------+--------------------+
-15:	    |      1|    Toy Story (1995)|Adventure|Animati...|
-16:	    |      2|      Jumanji (1995)|Adventure|Childre...|
-17:	    |      3|Grumpier Old Men ...|      Comedy|Romance|
-18:	    |      4|Waiting to Exhale...|Comedy|Drama|Romance|
-19:	    |      5|Father of the Bri...|              Comedy|
-20:	    |      6|         Heat (1995)|Action|Crime|Thri...|
-21:	    |      7|      Sabrina (1995)|      Comedy|Romance|
-22:	    |      8| Tom and Huck (1995)|  Adventure|Children|
-23:	    |      9| Sudden Death (1995)|              Action|
-24:	    |     10|    GoldenEye (1995)|Action|Adventure|...|
-25:	    |     11|American Presiden...|Comedy|Drama|Romance|
-26:	    |     12|Dracula: Dead and...|       Comedy|Horror|
-27:	    |     13|        Balto (1995)|Adventure|Animati...|
-28:	    |     14|        Nixon (1995)|               Drama|
-29:	    |     15|Cutthroat Island ...|Action|Adventure|...|
-30:	    |     16|       Casino (1995)|         Crime|Drama|
-31:	    |     17|Sense and Sensibi...|       Drama|Romance|
-32:	    |     18|   Four Rooms (1995)|              Comedy|
-33:	    |     19|Ace Ventura: When...|              Comedy|
-34:	    |     20|  Money Train (1995)|Action|Comedy|Cri...|
-35:	    +-------+--------------------+--------------------+
-36:	    only showing top 20 rows
-37:	
-38:	
-39:	DatasetPrepareTest > [1] dataset/MovieLens/ml-latest/movies.csv, false PASSED
-40:	
-41:	DatasetPrepareTest > [2] dataset/MovieLens/ml-latest/ratings.csv, false STANDARD_OUT
-42:	    [INFO ] c.r.r.examples.AbstractSparkTests.setUp 59 [2] dataset/MovieLens/ml-latest/ratings.csv, false
-43:	    [INFO ] c.r.r.examples.ch02.DatasetPrepareTest.movieLensDataset 99 count: 27753444
-44:	    root
-45:	     |-- userId: integer (nullable = true)
-46:	     |-- movieId: integer (nullable = true)
-47:	     |-- rating: double (nullable = true)
-48:	     |-- timestamp: integer (nullable = true)
-49:	
-50:	    +------+-------+------+----------+
-51:	    |userId|movieId|rating| timestamp|
-52:	    +------+-------+------+----------+
-53:	    |     1|    307|   3.5|1256677221|
-54:	    |     1|    481|   3.5|1256677456|
-55:	    |     1|   1091|   1.5|1256677471|
-56:	    |     1|   1257|   4.5|1256677460|
-57:	    |     1|   1449|   4.5|1256677264|
-58:	    |     1|   1590|   2.5|1256677236|
-59:	    |     1|   1591|   1.5|1256677475|
-60:	    |     1|   2134|   4.5|1256677464|
-61:	    |     1|   2478|   4.0|1256677239|
-62:	    |     1|   2840|   3.0|1256677500|
-63:	    |     1|   2986|   2.5|1256677496|
-64:	    |     1|   3020|   4.0|1256677260|
-65:	    |     1|   3424|   4.5|1256677444|
-66:	    |     1|   3698|   3.5|1256677243|
-67:	    |     1|   3826|   2.0|1256677210|
-68:	    |     1|   3893|   3.5|1256677486|
-69:	    |     2|    170|   3.5|1192913581|
-70:	    |     2|    849|   3.5|1192913537|
-71:	    |     2|   1186|   3.5|1192913611|
-72:	    |     2|   1235|   3.0|1192913585|
-73:	    +------+-------+------+----------+
-74:	    only showing top 20 rows
-75:	
-76:	
-77:	DatasetPrepareTest > [2] dataset/MovieLens/ml-latest/ratings.csv, false PASSED
-78:	
-79:	DatasetPrepareTest > [3] dataset/MovieLens/ml-latest/tags.csv, false STANDARD_OUT
-80:	    [INFO ] c.r.r.examples.AbstractSparkTests.setUp 59 [3] dataset/MovieLens/ml-latest/tags.csv, false
-81:	    [INFO ] c.r.r.examples.ch02.DatasetPrepareTest.movieLensDataset 99 count: 1108997
-82:	    root
-83:	     |-- userId: integer (nullable = true)
-84:	     |-- movieId: integer (nullable = true)
-85:	     |-- tag: string (nullable = true)
-86:	     |-- timestamp: string (nullable = true)
-87:	
-88:	    +------+-------+--------------+----------+
-89:	    |userId|movieId|           tag| timestamp|
-90:	    +------+-------+--------------+----------+
-91:	    |    14|    110|          epic|1443148538|
-92:	    |    14|    110|      Medieval|1443148532|
-93:	    |    14|    260|        sci-fi|1442169410|
-94:	    |    14|    260|  space action|1442169421|
-95:	    |    14|    318|  imdb top 250|1442615195|
-96:	    |    14|    318|       justice|1442615192|
-97:	    |    14|    480|     Dinosaurs|1443148563|
-98:	    |    14|    593|psychothriller|1444014286|
-99:	    |    14|   1682|    philosophy|1442615158|
-100:	    |    14|   1682|  surveillance|1442615167|
-101:	    |    14|   7458|          Epic|1443148675|
-102:	    |    14|  95311|         Pixar|1443148494|
-103:	    |    14| 117529|     dinosaurs|1443148646|
-104:	    |    27|    260|classic sci-fi|1440448113|
-105:	    |    27|    260| Harrison Ford|1440448123|
-106:	    |    27|    260|      must see|1440448132|
-107:	    |    27|    260|        sci-fi|1440448094|
-108:	    |    42|  37733| disappointing|1264106059|
-109:	    |    42|  37733|     overrated|1264106052|
-110:	    |    42|  37733|        stupid|1264106067|
-111:	    +------+-------+--------------+----------+
-112:	    only showing top 20 rows
-113:	
-114:	
-115:	DatasetPrepareTest > [3] dataset/MovieLens/ml-latest/tags.csv, false PASSED
-116:	⋮
-117:	- 생략 - 
-118:	⋮
+PS C:\DEV\SCM\GitHub\r4tings-recommender> ./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.movieLensDataset
+⋮     
+ 생략 -
+⋮     
+DatasetPrepareTest > movieLensDataset(String, Boolean) > [1] dataset/MovieLens/ml-latest/movies.csv, false STANDARD_OUT
+⋮     
+ 생략 -
+⋮   
+    [INFO ] c.r.r.test.AbstractSparkTests.setUp 130 spark.version: 3.5.0 core: 8 02.DatasetPrepareTest
+    [INFO ] c.r.r.e.ch02.DatasetPrepareTest.movieLensDataset 175 count: 86537
+    root
+     |-- movieId: integer (nullable = true)
+     |-- title: string (nullable = true)
+     |-- genres: string (nullable = true)
+
+    +-------+--------------------+--------------------+
+    |movieId|               title|              genres|
+    +-------+--------------------+--------------------+
+    |      1|    Toy Story (1995)|Adventure|Animati...|
+    |      2|      Jumanji (1995)|Adventure|Childre...|
+    |      3|Grumpier Old Men ...|      Comedy|Romance|
+    |      4|Waiting to Exhale...|Comedy|Drama|Romance|
+    |      5|Father of the Bri...|              Comedy|
+    |      6|         Heat (1995)|Action|Crime|Thri...|
+    |      7|      Sabrina (1995)|      Comedy|Romance|
+    |      8| Tom and Huck (1995)|  Adventure|Children|
+    |      9| Sudden Death (1995)|              Action|
+    |     10|    GoldenEye (1995)|Action|Adventure|...|
+    |     11|American Presiden...|Comedy|Drama|Romance|
+    |     12|Dracula: Dead and...|       Comedy|Horror|
+    |     13|        Balto (1995)|Adventure|Animati...|
+    |     14|        Nixon (1995)|               Drama|
+    |     15|Cutthroat Island ...|Action|Adventure|...|
+    |     16|       Casino (1995)|         Crime|Drama|
+    |     17|Sense and Sensibi...|       Drama|Romance|
+    |     18|   Four Rooms (1995)|              Comedy|
+    |     19|Ace Ventura: When...|              Comedy|
+    |     20|  Money Train (1995)|Action|Comedy|Cri...|
+    +-------+--------------------+--------------------+
+    only showing top 20 rows
+
+
+DatasetPrepareTest > movieLensDataset(String, Boolean) > [1] dataset/MovieLens/ml-latest/movies.csv, false PASSED
+
+DatasetPrepareTest > movieLensDataset(String, Boolean) > [2] dataset/MovieLens/ml-latest/ratings.csv, false STANDARD_OUT
+⋮     
+ 생략 -
+⋮   
+    [INFO ] c.r.r.test.AbstractSparkTests.setUp 130 spark.version: 3.5.0 core: 8
+    [INFO ] c.r.r.e.ch02.DatasetPrepareTest.movieLensDataset 175 count: 2328315
+    root
+     |-- userId: integer (nullable = true)
+     |-- movieId: integer (nullable = true)
+     |-- tag: string (nullable = true)
+     |-- timestamp: string (nullable = true)
+
+    +------+-------+--------------------+----------+
+    |userId|movieId|                 tag| timestamp|
+    +------+-------+--------------------+----------+
+    |    10|    260|        good vs evil|1430666558|
+    |    10|    260|       Harrison Ford|1430666505|
+    |    10|    260|              sci-fi|1430666538|
+    |    14|   1221|           Al Pacino|1311600756|
+    |    14|   1221|               mafia|1311600746|
+    |    14|  58559|         Atmospheric|1311530439|
+    |    14|  58559|              Batman|1311530391|
+    |    14|  58559|          comic book|1311530398|
+    |    14|  58559|                dark|1311530428|
+    |    14|  58559|        Heath Ledger|1311530404|
+    |    14|  58559|        imdb top 250|1311530451|
+    |    14|  58559|       Michael Caine|1311530407|
+    |    14|  58559|      Morgan Freeman|1311530400|
+    |    14|  58559|Oscar (Best Suppo...|1311530432|
+    |    14|  58559|          psychology|1311530417|
+    |    14|  58559|           superhero|1311530388|
+    |    14|  58559|           vigilante|1311530423|
+    |    14|  58559|            violence|1311530444|
+    |    16|  57183|              family|1491353765|
+    |    26|    296|               crime|1429398919|
+    +------+-------+--------------------+----------+
+    only showing top 20 rows
+
+
+DatasetPrepareTest > movieLensDataset(String, Boolean) > [3] dataset/MovieLens/ml-latest/tags.csv, false PASSED
+⋮     
+ 생략 -
+⋮  
 ```
 
 이 실행 결과에서 볼 수 있듯이 설정한 테스트 인자 목록에 따라 테스트 케이스가 성공적으로 종료(PASSED)되었음을 확인할 수 있습니다. 또한, 실행 결과는 무비렌즈 데이터셋을 쉽게 확인하기 위해 처리 과정에서 파생된 상세 출력 정보도 함께 보여주고 있습니다.
@@ -337,7 +307,7 @@ DatasetPrepareTest.R
 02:	- 생략 - 
 03:	⋮
 04:	#####################
-05:	# MovieLens dataset #
+05:	# MovieLens dataset # 
 06:	#####################
 07:	
 08:	system.time(
@@ -347,7 +317,7 @@ DatasetPrepareTest.R
 12:	      verbose = FALSE,
 13:	      encoding = "UTF-8"
 14:	    )
-15:	) 
+15:	)
 16:	
 17:	ml_movies.dt
 18:	
@@ -366,9 +336,9 @@ DatasetPrepareTest.R
 31:	
 32:	ml_ratings.dt
 33:	
-34:	dlookr::diagnose(ml_ratings.dt)
+34:	dlookr::diagnose(ml_movies.dt)
 35:	
-36:	# ml_ratings.dt %>% diagnose_report(output_format = "html")
+36:	# ml_movies.dt %>% diagnose_report(output_format = "html")
 37:	
 38:	system.time(
 39:	  ml_tags.dt <-
@@ -377,13 +347,16 @@ DatasetPrepareTest.R
 42:	      verbose = FALSE,
 43:	      encoding = "UTF-8"
 44:	    )
-45:	) 
+45:	)
 46:	
 47:	ml_tags.dt
 48:	
 49:	dlookr::diagnose(ml_tags.dt)
 50:	
 51:	# ml_tags.dt %>% diagnose_report(output_format = "html")
+52:	⋮
+53:	- 생략 - 
+54:	⋮
 ```
 
 이 R 스크립트는 데이터 파일을 읽어 들이고 데이터를 확인하기 위한 방법을 설명합니다. 소스 코드에서 볼 수 있듯이 기본 흐름은 매우 단순합니다. 먼저 ❶ data.table 패키지의 fread 함수를 이용하여 CSV 유형의 도서 데이터를 읽어 들이고(08행) ❷ 읽어 들인 평점 데이터를 출력합니다(16행). 다음으로 ❸ 아이템 데이터를 전달하여 dlookr 패키지의 diagnose 함수를 사용하여 변수의 타입, 결측값, 고유값을 출력합니다(18행). 평점 데이터(❹❺❻) 와 태그 데이터(❼❽❾)도 같은 방식으로 결과를 확인합니다.
@@ -391,117 +364,116 @@ DatasetPrepareTest.R
 R 스크립트를 실행 후 출력된 결과는 다음과 같습니다.
 
 ```r
-01:	>
-02:	> #####################
-03:	> # MovieLens dataset # 
-04:	> #####################
-05:	>
-06:	> system.time(
-07:	+   ml_movies.dt <-
-08:	+     fread(
-09:	+       "MovieLens/ml-latest/movies.csv",
-10:	+       verbose = FALSE,
-11:	+       encoding = "UTF-8"
-12:	+     )
-13:	+ )
-14:	 사용자  시스템 elapsed
-15:	   0.03    0.01    0.01
-16:	>
-17:	> ml_movies.dt
-18:	       movieId                                   title                                      genres
-19:	    1:       1                        Toy Story (1995) Adventure|Animation|Children|Comedy|Fantasy
-20:	    2:       2                          Jumanji (1995)                  Adventure|Children|Fantasy
-21:	    3:       3                 Grumpier Old Men (1995)                              Comedy|Romance
-22:	    4:       4                Waiting to Exhale (1995)                        Comedy|Drama|Romance
-23:	    5:       5      Father of the Bride Part II (1995)                                      Comedy
-24:	   ---
-25:	58094:  193876                 The Great Glinka (1946)                          (no genres listed)
-26:	58095:  193878 Les tribulations d'une caissiere (2011)                                      Comedy
-27:	58096:  193880                Her Name Was Mumu (2016)                                       Drama
-28:	58097:  193882                            Flora (2017)               Adventure|Drama|Horror|Sci-Fi
-29:	58098:  193886                             Leal (2018)                          Action|Crime|Drama
-30:	> 
-31:	> dlookr::diagnose(ml_movies.dt)
-32:	# A tibble: 3 x 6
-33:	  variables types     missing_count missing_percent unique_count unique_rate
-34:	  <chr>     <chr>             <int>           <dbl>        <int>       <dbl>
-35:	1 movieId   integer               0               0        58098      1     
-36:	2 title     character             0               0        58020      0.999 
-37:	3 genres    character             0               0         1643      0.0283
-38:	> 
-39:	> # ml_movies.dt %>% diagnose_report(output_format = "html")
-40:	> 
-41:	> system.time(
-42:	+   ml_ratings.dt <-
-43:	+     fread(
-44:	+       "MovieLens/ml-latest/ratings.csv",
-45:	+       verbose = FALSE,
-46:	+       encoding = "UTF-8"
-47:	+     )
-48:	+ )
-49:	 사용자  시스템 elapsed 
-50:	   1.27    0.49    0.49 
-51:	> 
-52:	> ml_ratings.dt
-53:	          userId movieId rating  timestamp
-54:	       1:      1     307    3.5 1256677221
-55:	       2:      1     481    3.5 1256677456
-56:	       3:      1    1091    1.5 1256677471
-57:	       4:      1    1257    4.5 1256677460
-58:	       5:      1    1449    4.5 1256677264
-59:	      ---                                 
-60:	27753440: 283228    8542    4.5 1379882795
-61:	27753441: 283228    8712    4.5 1379882751
-62:	27753442: 283228   34405    4.5 1379882889
-63:	27753443: 283228   44761    4.5 1354159524
-64:	27753444: 283228   54286    4.5 1354159718
-65:	> 
-66:	> dlookr::diagnose(ml_movies.dt)
-67:	# A tibble: 3 x 6
-68:	  variables types     missing_count missing_percent unique_count unique_rate
-69:	  <chr>     <chr>             <int>           <dbl>        <int>       <dbl>
-70:	1 movieId   integer               0               0        58098      1     
-71:	2 title     character             0               0        58020      0.999 
-72:	3 genres    character             0               0         1643      0.0283
-73:	> 
-74:	> # ml_movies.dt %>% diagnose_report(output_format = "html")
-75:	> 
-76:	> system.time(
-77:	+   ml_tags.dt <-
-78:	+     fread(
-79:	+       "MovieLens/ml-latest/tags.csv",
-80:	+       verbose = FALSE,
-81:	+       encoding = "UTF-8"
-82:	+     )
-83:	+ )
-84:	 사용자  시스템 elapsed 
-85:	   0.12    0.02    0.10 
-86:	> 
-87:	> ml_tags.dt
-88:	         userId movieId                tag  timestamp
-89:	      1:     14     110               epic 1443148538
-90:	      2:     14     110           Medieval 1443148532
-91:	      3:     14     260             sci-fi 1442169410
-92:	      4:     14     260       space action 1442169421
-93:	      5:     14     318       imdb top 250 1442615195
-94:	     ---                                             
-95:	1108993: 283206   73017                fun 1264379059
-96:	1108994: 283206   73017 homoerotic subtext 1264379058
-97:	1108995: 283206   73017             pacing 1264379058
-98:	1108996: 283206   73017               plot 1264379058
-99:	1108997: 283221   49651 Sylvester Stallone 1168346830
-100:	> 
-101:	> dlookr::diagnose(ml_tags.dt)
-102:	# A tibble: 4 x 6
-103:	  variables types     missing_count missing_percent unique_count unique_rate
-104:	  <chr>     <chr>             <int>           <dbl>        <int>       <dbl>
-105:	1 userId    integer               0         0              19325      0.0174
-106:	2 movieId   integer               0         0              45981      0.0415
-107:	3 tag       character            16         0.00144        74712      0.0674
-108:	4 timestamp integer               0         0             911869      0.822 
-109:	> 
-110:	> # ml_tags.dt %>% diagnose_report(output_format = "html")
-111:	>  
+> #####################
+> # MovieLens dataset # 
+> #####################
+> 
+> system.time(
++   ml_movies.dt <-
++     fread(
++       "MovieLens/ml-latest/movies.csv",
++       verbose = FALSE,
++       encoding = "UTF-8"
++     )
++ )
+ 사용자  시스템 elapsed 
+   0.05    0.00    0.06 
+> 
+> ml_movies.dt
+       movieId                                              title                                      genres
+    1:       1                                   Toy Story (1995) Adventure|Animation|Children|Comedy|Fantasy
+    2:       2                                     Jumanji (1995)                  Adventure|Children|Fantasy
+    3:       3                            Grumpier Old Men (1995)                              Comedy|Romance
+    4:       4                           Waiting to Exhale (1995)                        Comedy|Drama|Romance
+    5:       5                 Father of the Bride Part II (1995)                                      Comedy
+   ---                                                                                                       
+86533:  288967               State of Siege: Temple Attack (2021)                                Action|Drama
+86534:  288971                                 Ouija Japan (2021)                               Action|Horror
+86535:  288975   The Men Who Made the Movies: Howard Hawks (1973)                                 Documentary
+86536:  288977                    Skinford: Death Sentence (2023)                              Crime|Thriller
+86537:  288983 UNZIPPED: An Autopsy of American Inequality (2021)                                 Documentary
+> 
+> dlookr::diagnose(ml_movies.dt)
+# A tibble: 3 x 6
+  variables types     missing_count missing_percent unique_count unique_rate
+  <chr>     <chr>             <int>           <dbl>        <int>       <dbl>
+1 movieId   integer               0               0        86537      1     
+2 title     character             0               0        86330      0.998 
+3 genres    character             0               0         1796      0.0208
+> 
+> # ml_movies.dt %>% diagnose_report(output_format = "html")
+> 
+> system.time(
++   ml_ratings.dt <-
++     fread(
++       "MovieLens/ml-latest/ratings.csv",
++       verbose = FALSE,
++       encoding = "UTF-8"
++     )
++ )
+ 사용자  시스템 elapsed 
+   3.20    0.94    3.69 
+> 
+> ml_ratings.dt
+          userId movieId rating  timestamp
+       1:      1       1    4.0 1225734739
+       2:      1     110    4.0 1225865086
+       3:      1     158    4.0 1225733503
+       4:      1     260    4.5 1225735204
+       5:      1     356    5.0 1225735119
+      ---                                 
+33832158: 330975    8340    2.0 1091583256
+33832159: 330975    8493    2.5 1091585709
+33832160: 330975    8622    4.0 1091581777
+33832161: 330975    8665    3.0 1091581765
+33832162: 330975    8783    2.5 1091581799
+> 
+> dlookr::diagnose(ml_movies.dt)
+# A tibble: 3 x 6
+  variables types     missing_count missing_percent unique_count unique_rate
+  <chr>     <chr>             <int>           <dbl>        <int>       <dbl>
+1 movieId   integer               0               0        86537      1     
+2 title     character             0               0        86330      0.998 
+3 genres    character             0               0         1796      0.0208
+> 
+> # ml_movies.dt %>% diagnose_report(output_format = "html")
+> 
+> system.time(
++   ml_tags.dt <-
++     fread(
++       "MovieLens/ml-latest/tags.csv",
++       verbose = FALSE,
++       encoding = "UTF-8"
++     )
++ )
+ 사용자  시스템 elapsed 
+   0.55    0.06    0.43 
+> 
+> ml_tags.dt
+         userId movieId                 tag  timestamp
+      1:     10     260        good vs evil 1430666558
+      2:     10     260       Harrison Ford 1430666505
+      3:     10     260              sci-fi 1430666538
+      4:     14    1221           Al Pacino 1311600756
+      5:     14    1221               mafia 1311600746
+     ---                                              
+2328311: 330923  176599 politically correct 1507547491
+2328312: 330933    3317       coming of age 1351279384
+2328313: 330933    3317           sexuality 1351279389
+2328314: 330947    5782      Not Luc Besson 1154110902
+2328315: 330947   44191          comic book 1154271525
+> 
+> dlookr::diagnose(ml_tags.dt)
+# A tibble: 4 x 6
+  variables types     missing_count missing_percent unique_count unique_rate
+  <chr>     <chr>             <int>           <dbl>        <int>       <dbl>
+1 userId    integer               0        0               25280      0.0109
+2 movieId   integer               0        0               53452      0.0230
+3 tag       character            16        0.000687       153498      0.0659
+4 timestamp integer               0        0             1607772      0.691 
+> 
+> # ml_tags.dt %>% diagnose_report(output_format = "html")
+> 
 ```
 
 이 실행 결과에서 볼 수 있듯이 ❶ CSV 유형의 아이템 데이터를 읽어 들인 경과시간, ❷ 읽어 들인 아이템 데이터의 출력 결과, ❸ 아이템 데이터의 품질 진단 결과를 확인할 수 있습니다. 평점 데이터(❹❺❻)와 태그 데이터(❼❽❾)도 같은 방식으로 확인합니다.
