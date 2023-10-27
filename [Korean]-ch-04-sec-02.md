@@ -2214,21 +2214,21 @@ CosineSimilarityMeasurer 클래스는 평균 중심 정규화를 위해 필요�
 >
 > .setGroup(Group.USER)
 >
-> .setGroupCol(\"user\")
+> .setGroupCol("user")
 >
 > .setImputeZero(false)
 >
-> .setIds(\"${u_4}$\", \"${u_5}$\")
+> .setIds("${u_4}$", "${u_5}$")
 >
 > .setVerbose(true)
 >
-> .setUserCol(\"user\")
+> .setUserCol("user")
 >
-> .setItemCol(\"item\")
+> .setItemCol("item")
 >
-> .setRatingCol(\"rating\")
+> .setRatingCol("rating")
 >
-> .setOutputCol(\"similarity\");
+> .setOutputCol("similarity");
 
 CosineSimilarityMeasurer 클래스의 인스턴스에 설정 가능한 매개변수는 다음과 같습니다.
 
@@ -2288,8 +2288,8 @@ CosineSimilarityTest.java
 여기에서는 앞서 살펴본 테스트 클래스인 CosineSimilarityTest 클래스의 테스트 메서드인 cosineSimilarityExamples 실행 결과를 살펴봅니다. 다음과 같이 명령줄 인터페이스(CLI,
 Command line interface)에서 빌드 도구인 Gradle Wrapper로 CosineSimilarityTest 클래스의 테스트 메서드인 cosineSimilarityExamples를 실행해 봅니다.
 
-> C:\\GitHub\\r4tings-recommender-examples\>gradlew clean :test \--tests
-> \"com.r4tings.recommender.examples.ch04.CosineSimilarityTest.cosineSimilarityExamples\"
+> PS C:\r4tings\r4tings-recommender> ./gradlew clean :test \--tests
+> "com.r4tings.recommender.examples.ch04.CosineSimilarityTest.cosineSimilarityExamples"
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
 
@@ -2297,29 +2297,29 @@ Command line interface)에서 빌드 도구인 Gradle Wrapper로 CosineSimilarit
 >
 > \@CsvSource({
 >
-> \"\'dataset/r4tings, ratings.parquet\', , USER, , true, \'${u_4}$, ${u_5}$,
-> 0.996473 \'\",
+> "'dataset/r4tings, ratings.parquet\', , USER, , true, \'${u_4}$, ${u_5}$,
+> 0.996473 \'",
 >
-> \"\'dataset/r4tings, ratings.parquet\', \'USER, MEAN_CENTERING,
-> false\', USER, , true, \'${u_4}$, ${u_5}$, -0.4834227\'\",
+> "'dataset/r4tings, ratings.parquet\', \'USER, MEAN_CENTERING,
+> false\', USER, , true, \'${u_4}$, ${u_5}$, -0.4834227\'",
 >
-> \"\'dataset/r4tings, ratings.parquet\', \'USER, MEAN_CENTERING,
-> false\', USER, true, true, \'${u_4}$, ${u_5}$, -0.1689656\'\",
+> "'dataset/r4tings, ratings.parquet\', \'USER, MEAN_CENTERING,
+> false\', USER, true, true, \'${u_4}$, ${u_5}$, -0.1689656\'",
 >
-> \"\'dataset/r4tings, ratings.parquet\', \'USER, Z_SCORE, false\',
-> USER, , true, \'${u_4}$, ${u_5}$, -0.4834227\'\",
+> "'dataset/r4tings, ratings.parquet\', \'USER, Z_SCORE, false\',
+> USER, , true, \'${u_4}$, ${u_5}$, -0.4834227\'",
 >
-> \"\'dataset/r4tings, ratings.parquet\', , ITEM, , true, \'${i_3}$, ${i_1}$,
-> 0.9936053\'\",
+> "'dataset/r4tings, ratings.parquet\', , ITEM, , true, \'${i_3}$, ${i_1}$,
+> 0.9936053\'",
 >
-> \"\'dataset/r4tings, ratings.parquet\', \'ITEM, MEAN_CENTERING,
-> false\', ITEM, , true, \'${i_3}$, ${i_1}$, 0.975441 \'\",
+> "'dataset/r4tings, ratings.parquet\', \'ITEM, MEAN_CENTERING,
+> false\', ITEM, , true, \'${i_3}$, ${i_1}$, 0.975441 \'",
 >
-> \"\'dataset/r4tings, ratings.parquet\', \'ITEM, MEAN_CENTERING,
-> false\', ITEM, true, true, \'${i_3}$, ${i_1}$, 0.5705628\'\",
+> "'dataset/r4tings, ratings.parquet\', \'ITEM, MEAN_CENTERING,
+> false\', ITEM, true, true, \'${i_3}$, ${i_1}$, 0.5705628\'",
 >
-> \"\'dataset/r4tings, ratings.parquet\', \'ITEM, Z_SCORE, false\',
-> ITEM, , true, \'${i_3}$, ${i_1}$, 0.975441 \'\",
+> "'dataset/r4tings, ratings.parquet\', \'ITEM, Z_SCORE, false\',
+> ITEM, , true, \'${i_3}$, ${i_1}$, 0.975441 \'",
 >
 > })
 

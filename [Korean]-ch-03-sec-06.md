@@ -195,7 +195,7 @@ Expected)과 예제 코드의 실행 결과인 실제 값(Actual)의 소수 자�
 line interface)에서 빌드 도구인 Gradle Wrapper로 BinaryThresholdingTest 클래스의 테스트 메서드인 thresholdBinarize를 실행해 봅니다.
 
 ```
-C:/r4tings/r4tings-recommender>gradlew clean :test --tests "com.r4tings.recommender.examples.ch03.BinaryThresholdingTest.thresholdBinarize"
+C:/r4tings/r4tings-recommender>./gradlew :recommender-examples:test --tests "com.r4tings.recommender.examples.ch03.BinaryThresholdingTest.thresholdBinarize"
 ```
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
@@ -221,7 +221,7 @@ C:/r4tings/r4tings-recommender>gradlew clean :test --tests "com.r4tings.recommen
 | 아이템 이진 임계화 | dataset/r4tings/ratings.parquet | ITEM | The requested operation is not supported. – item |        |        |               |
 
 ```
-C:/r4tings/r4tings-recommender>gradlew clean :test --tests "com.r4tings.recommender.examples.ch03.BinaryThresholdingTest.thresholdBinarize"
+C:/r4tings/r4tings-recommender>./gradlew :recommender-examples:test --tests "com.r4tings.recommender.examples.ch03.BinaryThresholdingTest.thresholdBinarize"
 ⋮
 - 생략 - 
 ⋮

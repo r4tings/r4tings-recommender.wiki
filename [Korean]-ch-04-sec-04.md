@@ -962,23 +962,23 @@ EuclideanSimilarityMeasurer 클래스는 평균 중심 정규화를 위해 필�
 >
 > .setGroup(Group.USER)
 >
-> .setGroupCol(\"user\")
+> .setGroupCol("user")
 >
 > .setImputeZero(false)
 >
 > [.setWeight(10)]{.mark}
 >
-> .setIds(\"${u_4}$\", \"${u_5}$\")
+> .setIds("${u_4}$", "${u_5}$")
 >
 > .setVerbose(true)
 >
-> .setUserCol(\"user\")
+> .setUserCol("user")
 >
-> .setItemCol(\"item\")
+> .setItemCol("item")
 >
-> .setRatingCol(\"rating\")
+> .setRatingCol("rating")
 >
-> .setOutputCol(\"similarity\");
+> .setOutputCol("similarity");
 
 EuclideanSimilarityMeasurer 클래스의 인스턴스에 설정 가능한 매개변수는 다음과 같습니다.
 
@@ -1041,8 +1041,8 @@ EuclideanSimilarityTest.java
 CLI, Command line interface)에서 빌드 도구인 Gradle Wrapper로 EuclideanSimilarityTest클래스의 테스트 메서드인 euclideanSimilarityExamples를
 실행해 봅니다.
 
-> C:\\GitHub\\r4tings-recommender-examples\>gradlew clean :test \--tests
-> \"com.r4tings.recommender.examples.ch04.EuclideanSimilarityTest.euclideanSimilarityExamples\"
+> PS C:\r4tings\r4tings-recommender> ./gradlew clean :test \--tests
+> "com.r4tings.recommender.examples.ch04.EuclideanSimilarityTest.euclideanSimilarityExamples"
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
 
@@ -1050,17 +1050,17 @@ CLI, Command line interface)에서 빌드 도구인 Gradle Wrapper로 EuclideanS
 >
 > \@CsvSource({
 >
-> \"\'dataset/r4tings, ratings.parquet\', , USER, , , true, \'${u_4}$, ${u_5}$,
-> 0.309017 \'\",
+> "'dataset/r4tings, ratings.parquet\', , USER, , , true, \'${u_4}$, ${u_5}$,
+> 0.309017 \'",
 >
-> \"\'dataset/r4tings, ratings.parquet\', , USER, 10, , true, \'${u_4}$, ${u_5}$,
-> 0.1666667\'\",
+> "'dataset/r4tings, ratings.parquet\', , USER, 10, , true, \'${u_4}$, ${u_5}$,
+> 0.1666667\'",
 >
-> \"\'dataset/r4tings, ratings.parquet\', , ITEM, , , true, \'${i_3}$, ${i_1}$,
-> 0.5857864\'\",
+> "'dataset/r4tings, ratings.parquet\', , ITEM, , , true, \'${i_3}$, ${i_1}$,
+> 0.5857864\'",
 >
-> \"\'dataset/r4tings, ratings.parquet\', , ITEM, 5, , true, \'${i_3}$, ${i_1}$,
-> 0.4721359\'\",
+> "'dataset/r4tings, ratings.parquet\', , ITEM, 5, , true, \'${i_3}$, ${i_1}$,
+> 0.4721359\'",
 >
 > })
 

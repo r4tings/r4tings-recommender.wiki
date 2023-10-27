@@ -1229,7 +1229,7 @@ gradlew clean :test --tests com.r4tings.recommender.examples.ch06.BaselineSingle
 
 
 ```
-C:/r4tings/r4tings-recommender>gradlew clean :test --tests "com.r4tings.recommender.examples.ch06.BaselineSingleValueDecompositionTest.baselineSingleValueDecompositionExamples"
+C:/r4tings/r4tings-recommender>./gradlew :recommender-examples:test --tests "com.r4tings.recommender.examples.ch06.BaselineSingleValueDecompositionTest.baselineSingleValueDecompositionExamples"
 ⋮
 - 생략 - 
 ⋮

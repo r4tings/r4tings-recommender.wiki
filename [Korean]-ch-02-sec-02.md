@@ -2,8 +2,8 @@
 
 무비렌즈(MovieLens) 데이터셋은 미국 미네소타 대학의 GroupLens 연구 그룹이 운영하고 있는 영화 추천 서비스인 MovieLens 사이트에서 수집한 데이터셋입니다.
 
-- MovieLens 사이트 -- <https://movielens.org/>
-- MovieLens Latest Datasets -- <https://grouplens.org/datasets/movielens/latest/>
+- [MovieLens 사이트](https://movielens.org/)
+- [MovieLens Latest Datasets](https://grouplens.org/datasets/movielens/latest/)
 
 2018년 9월26일에 작성된 무비렌즈 최신 데이터셋(ml-latest)은 1995년 1월 9일부터 2018년 9월 26일까지 최소 1편의 영화를 평가한 283,228명의 익명 사용자가 58,098편의 영화에 대하여 평가한 1부터 5 사이의 평점 27,753,444개와 태깅된 텍스트 1,108,997개가 포함되어 있는 다음 3개의 파일을 포함하고 있습니다.
 
@@ -122,50 +122,49 @@ userId,movieId,tag,timestamp
 DatasetPrepareTest**.java**
 
 ```java
-01:	package  com.r4tings.recommender.examples.ch02;
-02:	
-03:	⋮
-04:	- 생략 - 
-05:	⋮
-06:	
-07:	@Slf4j
-08:	public class DatasetPrepareTest extends AbstractSparkTests {
-09:	
-10:	⋮
-11:	- 생략 - 
-12:	⋮
-13:	
-14:	@ParameterizedTest
-15:	  @CsvSource({
-16:	    "dataset/MovieLens/ml-latest/movies.csv , true",
-17:	    "dataset/MovieLens/ml-latest/ratings.csv, true",
-18:	    "dataset/MovieLens/ml-latest/tags.csv   , true",
-19:	  })
-20:	  public void movieLensDataset(String csvPath, Boolean parquetSave) {
-21:	
-22:	    Map<String, String> options =
-23:	        Stream.of(
-24:	                new SimpleEntry<>("header", "true"),
-25:	                new SimpleEntry<>("inferSchema", "true"),
-26:	                new SimpleEntry<>("ignoreLeadingWhiteSpace", "true"),
-27:	                new SimpleEntry<>("ignoreTrailingWhiteSpace", "true"))
-28:	            .collect(Collectors.toMap(SimpleEntry::getKey, SimpleEntry::getValue));
-29:	
-30:	    Dataset<Row> csvDS = spark.read().options(options).csv(csvPath);
-31:	
-32:	    log.info("count: {}", csvDS.count());
-33:	    csvDS.schema().printTreeString();
-34:	    csvDS.show();
+01:	package com.r4tings.recommender.examples.ch02;
+02:	⋮
+03:	- 생략 - 
+04:	⋮
+05:	@Slf4j
+06:	public class DatasetPrepareTest extends AbstractSparkTests {
+07:	⋮
+08:	- 생략 -
+            09:	⋮
+10:	  // @Disabled
+11:	  @ParameterizedTest
+12:	  @CsvSource({
+13:	    "dataset/MovieLens/ml-latest/movies.csv ,",
+14:	    "dataset/MovieLens/ml-latest/ratings.csv,",
+15:	    "dataset/MovieLens/ml-latest/tags.csv   ,",
+16:	  })
+17:	  public void movieLensDataset(@ConvertPathString String path) {
+18:	
+19:	    Map<String, String> options =
+20:	        Stream.of(
+21:	                new SimpleEntry<>("header", "true"),
+22:	                new SimpleEntry<>("inferSchema", "true"),
+23:	                new SimpleEntry<>("ignoreLeadingWhiteSpace", "true"),
+24:	                new SimpleEntry<>("ignoreTrailingWhiteSpace", "true"))
+25:	            .collect(Collectors.toMap(SimpleEntry::getKey, SimpleEntry::getValue));
+26:	
+27:	    Dataset<Row> csvDS = spark.read().options(options).csv(path);
+28:	
+29:	    log.info("count: {}", Objects.requireNonNull(csvDS).count());
+30:	
+31:	    csvDS.schema().printTreeString();
+32:	    csvDS.show();
+33:	
+34:	    String parquetPath = path.replace("csv", "parquet");
 35:	
-36:	    String parquetPath = csvPath.replace("csv", "parquet");
-37:	    if (parquetSave) {
-38:	      csvDS.repartition(1).write().mode(SaveMode.Ignore).parquet(parquetPath);
-39:	
-40:	      assertEquals(0, csvDS.except(spark.read().load(parquetPath)).count());
-41:	    }
-42:	  }
-43:	
-44:	}
+36:	    csvDS.repartition(1).write().mode(SaveMode.Overwrite).parquet(parquetPath);
+37:	
+38:	    assertEquals(0, csvDS.except(spark.read().load(parquetPath)).count());
+39:	  }
+40:	⋮
+41:	- 생략 -
+42:	⋮
+43:	}
 ```
 
 소스 코드에서 볼 수 있듯이 대부분의 코드는 테스트 처리를 위한 것으로 기본 흐름은 매우 단순합니다. 먼저 ❶ 매개변수를 바꿔가면서 실행하고 결과를 확인하기 위한 CSV 형식의 인자 목록을 설정합니다(10\~14행). 반복 실행되는 r4tingsDataset 메서드에서는 테스트 인자들을 매개변수로 받습니다.
@@ -177,7 +176,7 @@ DatasetPrepareTest**.java**
 여기에서는 앞서 살펴본 테스트 클래스인 DatasetPrepareTest 클래스의 테스트 메서드인 movieLensDataset 실행 결과를 살펴봅니다. 다음과 같이 명령 줄 인터페이스(CLI, Command line interface)에서 빌드 도구인 Gradle Wrapper로 DatasetPrepareTest 클래스의 테스트 메서드인 movieLensDataset를 실행해 봅니다.
 
 ```
-C:\\GitHub\\r4tings-recommender-examples\>gradlew clean test \--tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.movieLensDataset
+./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.movieLensDataset
 ```
 
 테스트 메서드가 실행되면 직접 계산하기에서 다룬 결과를 확인하기 위해 설정한 테스트 인자 목록을 테스트 메서드의 매개변수에 대입해가며 반복 실행되어 결과가 출력됩니다.
