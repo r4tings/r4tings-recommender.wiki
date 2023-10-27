@@ -184,9 +184,9 @@ DatasetPrepareTest**.java**
 ```
 @ParameterizedTest
 @CsvSource({
-  "dataset/MovieLens/ml-latest/movies.csv , true",
-  "dataset/MovieLens/ml-latest/ratings.csv, true",
-  "dataset/MovieLens/ml-latest/tags.csv   , true",
+  "dataset/MovieLens/ml-latest/movies.csv ,",
+  "dataset/MovieLens/ml-latest/ratings.csv,",
+  "dataset/MovieLens/ml-latest/tags.csv   ,",
 })
 ```
 
@@ -194,11 +194,11 @@ DatasetPrepareTest**.java**
 
 테스트 인자 목록
 
-| CSV 파일 경로                           | Parquet 저장 여부 |
-|-----------------------------------------|-------------------|
-| dataset/MovieLens/ml-latest/movies.csv  | true              |
-| dataset/MovieLens/ml-latest/ratings.csv | true              |
-| dataset/MovieLens/ml-latest/tags.csv    | true              |
+| CSV 파일 경로                           |
+|-----------------------------------------|
+| dataset/MovieLens/ml-latest/movies.csv  |
+| dataset/MovieLens/ml-latest/ratings.csv |
+| dataset/MovieLens/ml-latest/tags.csv    |
 
 
 예제 코드를 실행 후 출력된 결과 중 주요 부분은 다음과 같습니다.
