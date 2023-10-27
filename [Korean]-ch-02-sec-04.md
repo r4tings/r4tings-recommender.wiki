@@ -1,6 +1,8 @@
 **2.4 요약(Summary)**
 
-이번 장에서는 예제 프로그램에서 사용하는 데이터셋들을 살펴보았습니다. 2.1 "북크로싱 데이터셋"에서는 북크로싱 데이터셋에 대한 전반적인 내용을 살펴보았습니다. 이 장에서 살펴본 북크로싱 데이터셋의 주요 속성들을 다음의 표에서 다시 한번 확인해 봅니다.
+이번 장에서는 예제 프로그램에서 사용하는 데이터셋들을 살펴보았습니다. 
+
+2.1 "북크로싱 데이터셋"에서는 북크로싱 데이터셋에 대한 전반적인 내용을 살펴보았습니다. 이 장에서 살펴본 북크로싱 데이터셋의 주요 속성들을 다음의 표에서 다시 한번 확인해 봅니다.
 
 북크로싱 데이터셋의 주요 속성
 
@@ -141,8 +143,8 @@
 <td>label</td>
 </tr>
 <tr class="odd">
-<td rowspan="3">평점</td>
-<td rowspan="3">30</td>
+<td rowspan="4">평점</td>
+<td rowspan="4">30</td>
 <td>사용자</td>
 <td>user</td>
 </tr>
@@ -154,9 +156,13 @@
 <td>평점</td>
 <td>rating</td>
 </tr>
+<tr class="odd">
+<td>타임스탬프</td>
+<td>timestamp</td>
+</tr>
 <tr class="even">
-<td rowspan="3">키워드</td>
-<td rowspan="3">30</td>
+<td rowspan="4">태그</td>
+<td rowspan="4">30</td>
 <td>사용자</td>
 <td>user</td>
 </tr>
@@ -165,8 +171,30 @@
 <td>item</td>
 </tr>
 <tr class="even">
-<td>키워드</td>
-<td>keyword</td>
+<td>태그</td>
+<td>tag</td>
+</tr>
+<tr class="odd">
+<td>타임스탬프</td>
+<td>timestamp</td>
+</tr>
+<tr class="even">
+<td rowspan="4">단어</td>
+<td rowspan="4">30</td>
+<td>사용자</td>
+<td>user</td>
+</tr>
+<tr class="odd">
+<td>아이템</td>
+<td>item</td>
+</tr>
+<tr class="even">
+<td>단어</td>
+<td>term</td>
+</tr>
+<tr class="odd">
+<td>타임스탬프</td>
+<td>timestamp</td>
 </tr>
 </tbody>
 </table>

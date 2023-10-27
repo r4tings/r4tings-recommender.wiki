@@ -6,7 +6,9 @@
 
 - ratings.csv -- 평점 데이터
 
-- tag.csv -- 용어 데이터
+- tags.csv -- 태그 데이터
+
+- terms.csv -- 단어 데이터
 
 **2.3.1 데이터셋 살펴보기**
 
