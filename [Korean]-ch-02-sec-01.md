@@ -302,7 +302,7 @@ bookCrossingDataset를 실행해 봅니다.
 예제 코드를 실행 후 출력된 결과 중 주요 부분은 다음과 같습니다.
 
 ```
-./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.bookCrossingDataset
+PS C:\r4tings\r4tings-recommender> ./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch02.DatasetPrepareTest.bookCrossingDataset
 ⋮     
  생략 -
 ⋮     
@@ -475,7 +475,7 @@ R 스크립트를 실행 후 출력된 결과는 다음과 같습니다.
    0.84    0.02    0.64 
 Warning message:
 In fread("Book-Crossing/BX-Books.csv", verbose = FALSE, encoding = "UTF-8") :
-  Found and resolved improper quoting out-of-sample. First healed line 815: <<"0140292918";"Of Mice and Men (Steinbeck "Essentials")";"John Steinbeck";"2001";"Penguin Books Ltd";"http://images.amazon.com/images/P/0140292918.01.THUMBZZZ.jpg";"http://images.amazon.com/images/P/0140292918.01.MZZZZZZZ.jpg";"http://images.amazon.com/images/P/0140292918.01.LZZZZZZZ.jpg">>. If the fields are not quoted (e.g. field separator does not appear within any field), try quote="" to avoid this warning.
+  Found and resolved improper quoting out-of-sample. First healed line 815: <<"0140292918";"Of Mice and Men (Steinbeck \"Essentials\")";"John Steinbeck";"2001";"Penguin Books Ltd";"http://images.amazon.com/images/P/0140292918.01.THUMBZZZ.jpg";"http://images.amazon.com/images/P/0140292918.01.MZZZZZZZ.jpg";"http://images.amazon.com/images/P/0140292918.01.LZZZZZZZ.jpg">>. If the fields are not quoted (e.g. field separator does not appear within any field), try quote="" to avoid this warning.
 > 
 > bx_books.dt
               ISBN
@@ -578,7 +578,7 @@ In fread("Book-Crossing/BX-Books.csv", verbose = FALSE, encoding = "UTF-8") :
    0.61    0.00    0.45 
 Warning message:
 In fread("Book-Crossing/BX-Book-Ratings.csv", verbose = FALSE, encoding = "UTF-8") :
-  Found and resolved improper quoting out-of-sample. First healed line 21689: <<"4377";""0210000010";"8">>. If the fields are not quoted (e.g. field separator does not appear within any field), try quote="" to avoid this warning.
+  Found and resolved improper quoting out-of-sample. First healed line 21689: <<"4377";"\"0210000010";"8">>. If the fields are not quoted (e.g. field separator does not appear within any field), try quote="" to avoid this warning.
 > 
 > bx_ratings.dt
          User-ID        ISBN Book-Rating
