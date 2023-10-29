@@ -636,7 +636,7 @@ gradlew clean :test --tests com.r4tings.recommender.examples.ch07.TermFrequencyI
 
 
 ```
-C:/r4tings/r4tings-recommender>./gradlew :recommender-examples:test --tests "com.r4tings.recommender.examples.ch07.TermFrequencyInverseDocumentFrequencyTest.termFrequencyInverseDocumentFrequencyExamples"
+PS C:/r4tings/r4tings-recommender>./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch07.TermFrequencyInverseDocumentFrequencyTest.termFrequencyInverseDocumentFrequencyExamples
 ⋮
 - 생략 - 
 ⋮

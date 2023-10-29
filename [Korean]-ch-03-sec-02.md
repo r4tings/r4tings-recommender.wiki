@@ -354,7 +354,7 @@ tasks.withType<Test> {
 
 
 ```
-C:/r4tings/r4tings-recommender>./gradlew :recommender-examples:test --tests "com.r4tings.recommender.examples.ch03.MeanCenteringTest.meanCenteringNormalize"
+./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch03.MeanCenteringTest.meanCenteringNormalize
 ⋮
 - 생략 - 
 ⋮

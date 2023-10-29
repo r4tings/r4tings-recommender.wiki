@@ -786,7 +786,7 @@ gradlew clean :test --tests com.r4tings.recommender.examples.ch08.AssociationRul
 
 
 ```
-01:	C:/r4tings/r4tings-recommender>./gradlew :recommender-examples:test --tests "com.r4tings.recommender.examples.ch07.AssociationRuleMiningTest.associationRuleMiningExamples"
+01:	PS C:/r4tings/r4tings-recommender>./gradlew :recommender-examples:test --tests com.r4tings.recommender.examples.ch07.AssociationRuleMiningTest.associationRuleMiningExamples
 02:	⋮
 03:	- 생략 - 
 04:	⋮
