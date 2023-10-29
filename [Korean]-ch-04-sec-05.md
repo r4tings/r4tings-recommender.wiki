@@ -925,8 +925,7 @@ Apache Spark ML 패키지의 추상 클래스인 Transformer 클래스를 상속
 
 다음 그림은 UML 클래스 다이어그램 표기법을 사용하여 ExtendedJaccardSimilarityMeasurer클래스를 클래스 다이어그램으로 나타낸 것입니다.
 
-![](media/image412.png){width="5.476439195100612in"
-height="3.937007874015748in"}
+![Download](https://github.com/r4tings/r4tings-recommender/raw/main/recommender-examples/src/test/puml/ch04/ExtendedJaccardSimilarity_Class_Diagram.svg)
 
 **[UML 클래스 다이어그램]**
 

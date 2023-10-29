@@ -2200,8 +2200,7 @@ $${\mathop{\rm sim}\nolimits} {(3,1)_{cosine}} = \frac{{\left( { - 0.8589557 \ti
 
 다음 그림은 UML 클래스 다이어그램 표기법을 사용하여 CosineSimilarityMeasurer클래스를 클래스 다이어그램으로 나타낸 것입니다.
 
-![](media/image260.png){width="5.4763779527559056in"
-height="3.937007874015748in"}
+![Download](https://github.com/r4tings/r4tings-recommender/raw/main/recommender-examples/src/test/puml/ch04/CosineSimilarity_Class_Diagram.svg)
 
 **[UML 클래스 다이어그램]**
 

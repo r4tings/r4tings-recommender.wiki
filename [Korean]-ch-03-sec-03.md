@@ -243,8 +243,7 @@ Transformer 클래스를 상속받아 평점 데이터를 Z점수화된 평점 �
 
 다음 그림은 UML의 클래스 다이어그램 표기법을 사용하여 ZScoreNormalizer 클래스를 클래스 다이어그램으로 나타낸 것입니다.
 
-![](media/image128.png){width="5.2952755905511815in"
-height="3.937007874015748in"}
+![Download](https://github.com/r4tings/r4tings-recommender/raw/main/recommender-examples/src/test/puml/ch03/ZScoreNormalizer_Class_Diagram.svg)
 
 **[UML 클래스 다이어그램]**
 

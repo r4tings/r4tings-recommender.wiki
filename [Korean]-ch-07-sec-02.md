@@ -410,7 +410,7 @@ TermFrequencyInverseDocumentFrequency 클래스는 AbstractRecommender 클래스
 다음 그림은 UML 클래스 다이어그램 표기법을 사용하여 TermFrequencyInverseDocumentFrequencyParams 클래스와 TermFrequencyInverseDocumentFrequency
 클래스를 클래스 다이어그램으로 나타낸 것입니다.
 
-![Download](https://github.com/r4tings/r4tings-recommender-examples/raw/master/src/test/puml/ch07/TermFrequencyInverseDocumentFrequency_Class_Diagram.svg)
+![Download](https://github.com/r4tings/r4tings-recommender/raw/main/recommender-examples/src/test/puml/ch07/TermFrequencyInverseDocumentFrequency_Class_Diagram.svg)
 
 **[UML 클래스 다이어그램]**
 

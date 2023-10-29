@@ -214,8 +214,7 @@ $${r_{4,1}} = 0.8333333 + 2.1666666 = 3$$
 
 다음 그림은 UML 클래스 다이어그램 표기법을 사용하여 MeanCenteringNormalizer 클래스를 클래스 다이어그램으로 나타낸 것입니다.
 
-![](media/image96.png){width="5.71355971128609in"
-height="4.247999781277341in"}
+![Download](https://github.com/r4tings/r4tings-recommender/raw/main/recommender-examples/src/test/puml/ch03/MeanCenteringNormalizer_Class_Diagram.svg)
 
 **[UML 클래스 다이어그램]**
 

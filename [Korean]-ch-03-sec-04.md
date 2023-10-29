@@ -250,8 +250,7 @@ $${r_{4,1}} = \frac{{(5 - 1)(3 - 0.5)}}{{5 - 1}} + 0.5 = 3$$
 
 다음 그림은 UML의 클래스 다이어그램 표기법을 사용하여 MinMaxNormalizer 클래스를 클래스 다이어그램으로 나타낸 것입니다.
 
-![](media/image158.png){width="4.929384295713036in"
-height="3.937007874015748in"}
+![Download](https://github.com/r4tings/r4tings-recommender/raw/main/recommender-examples/src/test/puml/ch03/MinMaxNormalizer_Class_Diagram.svg)
 
 **[UML 클래스 다이어그램]**
 

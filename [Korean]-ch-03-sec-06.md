@@ -75,8 +75,7 @@ Transformer 클래스를 상속받아 평점 데이터를 이진 임계화된 �
 
 다음 그림은 UML의 클래스 다이어그램 표기법을 사용하여 ThresholdBinarizer 클래스를 클래스 다이어그램으로 나타낸 것입니다.
 
-![](media/image172.png){width="5.154456474190726in"
-height="3.937007874015748in"}
+![Download](https://github.com/r4tings/r4tings-recommender/raw/main/recommender-examples/src/test/puml/ch03/ThresholdBinarizer_Class_Diagram.svg)
 
 **[UML 클래스 다이어그램]**
 

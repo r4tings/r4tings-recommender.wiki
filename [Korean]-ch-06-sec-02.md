@@ -668,7 +668,7 @@ ${u_4}$가 평가하지 않은 아이템을 예측 평점이 높은 순으로 �
 다음 그림은 UML 클래스 다이어그램 표기법을 사용하여 SimpleMeanRatingBaseline 클래스와 GeneralMeanRatingBaseline 클래스, 그리고 MeanRatingBaselineModel
 클래스를 클래스 다이어그램으로 나타낸 것입니다.
 
-![Download](https://github.com/r4tings/r4tings-recommender-examples/raw/master/src/test/puml/ch06/MeanRatingBaseline_Class_Diagram.svg)
+![Download](https://github.com/r4tings/r4tings-recommender/raw/main/recommender-examples/src/test/puml/ch06/MeanRatingBaseline_Class_Diagram.svg)
 
 **[UML 클래스 다이어그램]**
 
@@ -808,7 +808,7 @@ Apache Spark ML 패키지의 추상 클래스인 Model 클래스를 상속받는
 
 다음 그림은 UML 클래스 다이어그램 표기법을 사용하여 SingleValueDecomposition 클래스와 SingleValueDecompositionModel 클래스를 클래스 다이어그램으로 나타낸 것입니다.
 
-![Download](https://github.com/r4tings/r4tings-recommender-examples/raw/master/src/test/puml/ch06/SingleValueDecomposition_Class_Diagram.svg)
+![Download](https://github.com/r4tings/r4tings-recommender/raw/main/recommender-examples/src/test/puml/ch06/SingleValueDecomposition_Class_Diagram.svg)
 
 **[UML 클래스 다이어그램]**
 
@@ -891,7 +891,7 @@ BaselineSingleValueDecomposition 클래스는 AbstractRecommender 클래스를 �
 다음 그림은 UML 클래스 다이어그램 표기법을 사용하여 BaselineSingleValueDecompositionParams클래스와 BaselineSingleValueDecomposition클래스를 클래스
 다이어그램으로 나타낸 것입니다.
 
-![Download](https://github.com/r4tings/r4tings-recommender-examples/raw/master/src/test/puml/ch06/BaselineSVD_Class_Diagram.svg)
+![Download](https://github.com/r4tings/r4tings-recommender/raw/main/recommender-examples/src/test/puml/ch06/BaselineSVD_Class_Diagram.svg)
 
 **[UML 클래스 다이어그램]**
 

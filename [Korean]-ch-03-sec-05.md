@@ -97,8 +97,7 @@ $${r_{4,1}} = 0.3 \times {10^1} = 3$$
 
 다음 그림은 UML의 클래스 다이어그램 표기법을 사용하여 DecimalScalingNormalizer 클래스를 클래스 다이어그램으로 나타낸 것입니다.
 
-![](media/image168.png){width="5.295556649168854in"
-height="3.937007874015748in"}
+![Download](https://github.com/r4tings/r4tings-recommender/raw/main/recommender-examples/src/test/puml/ch03/DecimalScaling_Class_Diagram.svg)
 
 **[UML 클래스 다이어그램]**
 

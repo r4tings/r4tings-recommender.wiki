@@ -20,8 +20,8 @@ Point)의 가깝고 먼 정도, 즉 n차원의 벡터로 표현되는 데이터 
 (3,2,3)입니다. 유클리드 거리는 그림에서 실선으로 표현된 두 데이터 포인트 사이의 거리 중 가장 짧은 거리인 직선 거리이며, 맨해튼 거리는 그림에서 점선으로 표현된 두 데이터 포인트에 투영된 선분 길이의 합으로
 간단하게 각 차원의 절대값을 합산한 거리입니다.
 
-![](media/image313.png){width="4.681689632545932in"
-height="3.1496062992125986in"}
+![](media/image412.png){width="5.476439195100612in"
+height="3.937007874015748in"}
 
 **[3차원 공간의 두 데이터]** **[포인트 예시]**
 
@@ -948,8 +948,7 @@ NaN에 대한 설명 추가 필요 -> R코드 실행 결과에도 recommenderlab
 
 다음 그림은 UML 클래스 다이어그램 표기법을 사용하여 EuclideanSimilarityMeasurer클래스를 클래스 다이어그램으로 나타낸 것입니다.
 
-![](media/image362.png){width="5.305101706036745in"
-height="3.937007874015748in"}
+![Download](https://github.com/r4tings/r4tings-recommender/raw/main/recommender-examples/src/test/puml/ch04/EuclideanSimilarity_Class_Diagram.svg)
 
 **[UML 클래스 다이어그램]**
 
