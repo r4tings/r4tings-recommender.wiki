@@ -34,7 +34,7 @@
 
 ## 예제 컨텐츠(Example Content) 
 
-🔴 $\color{red}{The \space initial \space version \space is \space done, \space and \space now \space we \space are \space revising \space the \space details.}$ <br>
+❗ $\color{red}{The \space initial \space version \space is \space done, \space and \space now \space we \space are \space revising \space the \space details.}$ <br>
 
 - [1. 추천과 추천 기법](https://github.com/r4tings/r4tings-recommender/wiki/[Korean]-ch-01)
     - [1.1 주요 용어와 개념](https://github.com/r4tings/r4tings-recommender/wiki/[Korean]-ch-01-sec-01)
