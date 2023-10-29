@@ -34,6 +34,10 @@
 
 ## 예제 컨텐츠(Example Content)
 
+> **Note**
+> ###`The initial version is done, and now we are revising the details.`
+
+
 - [1. 추천과 추천 기법](https://github.com/r4tings/r4tings-recommender/wiki/[Korean]-ch-01)
     - [1.1 주요 용어와 개념](https://github.com/r4tings/r4tings-recommender/wiki/[Korean]-ch-01-sec-01)
     - [1.2 협업 필터링과 콘텐츠 기반 필터링](https://github.com/r4tings/r4tings-recommender/wiki/[Korean]-ch-01-sec-02)
