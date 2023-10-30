@@ -34,7 +34,7 @@
 
 ## 예제 컨텐츠(Example Content) 
 
-❗ 현재 예제 컨텐츠의 초안이며, 세부 내용은 수정 중에 있습니다.
+❗ 현재 예제 컨텐츠는 초안이며, 세부 내용은 수정 중에 있습니다.
 
 - [1. 추천과 추천 기법](https://github.com/r4tings/r4tings-recommender/wiki/[Korean]-ch-01)
     - [1.1 주요 용어와 개념](https://github.com/r4tings/r4tings-recommender/wiki/[Korean]-ch-01-sec-01)
