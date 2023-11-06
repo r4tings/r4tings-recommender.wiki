@@ -55,6 +55,8 @@ TF-IDF와 콘텐츠 기반 필터링에 관련된 모든 내용을 자세히 다
 
 - 코사인 유사도
 
+[7.1 TF-IDF와 콘텐츠 기반 필터링](https://github.com/r4tings/r4tings-recommender/wiki/%5BKorean%5D-ch-07-sec-01)
+[7.2 TF-IDF와 코사인 유사도 기반 아이템 추천](https://github.com/r4tings/r4tings-recommender/wiki/%5BKorean%5D-ch-07-sec-02)
 이번 장에서 다루는 내용은 아래와 같습니다.
 
 - 7.1 “모델 기반 협업 필터링”에서는 모델 기반 협업 필터링에 대한 개념을
