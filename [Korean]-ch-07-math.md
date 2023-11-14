@@ -1,29 +1,51 @@
 
+$$\hat w = \frac{{0.4436975}}{{1.2125468}} = {\rm{0}}{\rm{.365922}}$$
+
+$${L_2} = \sqrt {\left| {{{\rm{1}}^{\rm{2}}}} \right|{\rm{ + }}\left| {{{0.4436975}^{\rm{2}}}} \right|{\rm{ + }}\left| {{{0.5228787}^{\rm{2}}}} \right|}  = {\rm{1}}{\rm{.2125468}}$$
+
+$${L_2} = {\left\| {\bf{x}} \right\|_2} = {(\sum\limits_{i = 1}^n {{{\left| {{x_i}} \right|}^2}} ) ^{{ \!\mathord{\left.1/ {\vphantom {1 2}}\right.2}}}} = \sqrt {\sum\limits_{i = 1}^n {{{\left| {{x_i}} \right|}^2}} } $$
+
+$${L_p} = {\left\| {\bf{x}} \right\|_p} = {(\sum\limits_{i = 1}^n {{{\left| {{x_i}} \right|}^p}} )^{{\raise0.7ex\hbox{1} \!\mathord \left/ {\vphantom {1 p}}\right.-p}}}}$$
+
 $${\bf{x'}} = \frac{{\bf{x}}}{{\left\| {\bf{x}} \right\|}}$$
 
 $${\mathop{\rm idf}\nolimits} ({t_i},D) = \log_{10}(\frac{|D|}{n_{t_i}})$$
 
 $${\mathop{\rm sim}\nolimits} ({{\bf{x}}_a},{{\bf{x}}_b}) = cos({{\bf{x}}_a},{{\bf{x}}_b}) = \frac{{{\bf{x}}_a^{\rm T}{{\bf{x}}_b}}}{{{{\left\| {{{\bf{x}}_a}} \right\|}_2}{{\left\| {{{\bf{x}}_b}} \right\|}_2}}} = \frac{{\sum\nolimits_1^n {{a_i}{b_i}} }}{{\sqrt {\sum\nolimits_1^n {a_i^2} } \sqrt {\sum\nolimits_1^n {b_i^2} } }}$$
 
-$${\mathop{\rm tf}\nolimits}  - idf({t_i},{d_j},D) = {\mathop{\rm tf}\nolimits} ({t_i},{d_j}) \times {\mathop{\rm idf}\nolimits} ({t_i},D)$$
-
 $${\mathop{\rm tf}\nolimits}  - idf({t_i},{d_j},D) = 2 \times {\rm{0}}{\rm{.2218487}} = {\rm{0}}{\rm{.4436975}}$$
+
+$${\mathop{\rm tf}\nolimits}  - idf({t_i},{d_j},D) = {\mathop{\rm tf}\nolimits} ({t_i},{d_j}) \times {\mathop{\rm idf}\nolimits} ({t_i},D)$$
 
 $${\mathop{\rm tf}\nolimits} ({t_i},{d_j}) = {w_{{t_i},{d_j}}}$$
 
-$${L_2} = {\left\| {\bf{x}} \right\|_2} = {(\sum\limits_{i = 1}^n {{{\left| {{x_i}} \right|}^2}} ) ^{{ \!\mathord{\left.1/ {\vphantom {1 2}}\right.2}}}} = \sqrt {\sum\limits_{i = 1}^n {{{\left| {{x_i}} \right|}^2}} } $$
-
-$${L_2} = \sqrt {\left| {{{\rm{1}}^{\rm{2}}}} \right|{\rm{ + }}\left| {{{0.4436975}^{\rm{2}}}} \right|{\rm{ + }}\left| {{{0.5228787}^{\rm{2}}}} \right|}  = {\rm{1}}{\rm{.2125468}}$$
-
-$${L_p} = {\left\| {\bf{x}} \right\|_p} = {(\sum\limits_{i = 1}^n {{{\left| {{x_i}} \right|}^p}} )^{{\raise0.7ex\hbox{1} \!\mathord \left/ {\vphantom {1 p}}\right.-p}}}}$$
-
-$$\hat w = \frac{{0.4436975}}{{1.2125468}} = {\rm{0}}{\rm{.365922}}$$
-
 $(1 \times 0.365922)$
 
-${{\bf{x}}_a}$
+$D = \{ {d_1},{d_2},{d_3}, \cdots ,{d_m}\} $
 
-${{\bf{x}}_b}$
+$D$
+
+$N = 3$
+
+$N$
+
+$T = \{ {t_1},{t_2},{t_3}, \ldots ,{t_n}\} $
+
+$\cdots$
+
+$\left\| {\bf{x}} \right\|$
+
+$\left| D \right|$
+
+$\sqrt {{{0.8007411}^2} + {{0.8007411}^2} + {{0.5990107}^2} + {{1.5990107}^2} + {1^2}} $
+
+$\sqrt {{{0.8247105}^2} + {{0.365922}^2} + {{0.4312236}^2}} $
+
+$p > 0$
+
+${L_2}$
+
+${L_p}$
 
 ${\bf{x}}$
 
@@ -51,11 +73,9 @@ ${d_j}$
 
 ${d_m}$
 
-${i_{10}}$
+${i_10}$
 
 ${i_1}$
-
-${i_10}$
 
 ${i_2}$
 
@@ -73,9 +93,7 @@ ${i_8}$
 
 ${i_9}$
 
-${L_2}$
-
-${L_p}$
+${i_{10}}$
 
 ${n_{{t_i}}}$
 
@@ -97,8 +115,6 @@ ${u_4}$
 
 ${u_5}$
 
-${w_{{t_i},{d_j}}}$
-
 ${w_{11}}$
 
 ${w_{12}}$
@@ -117,24 +133,8 @@ ${w_{m2}}$
 
 ${w_{mn}}$
 
-$\cdots$
+${w_{{t_i},{d_j}}}$
 
-$\left| D \right|$
+${{\bf{x}}_a}$
 
-$\left\| {\bf{x}} \right\|$
-
-$\sqrt {{{0.8007411}^2} + {{0.8007411}^2} + {{0.5990107}^2} + {{1.5990107}^2} + {1^2}} $
-
-$\sqrt {{{0.8247105}^2} + {{0.365922}^2} + {{0.4312236}^2}} $
-
-$D = \{ {d_1},{d_2},{d_3}, \cdots ,{d_m}\} $
-
-$D$
-
-$N = 3$
-
-$N$
-
-$p > 0$
-
-$T = \{ {t_1},{t_2},{t_3}, \ldots ,{t_n}\} $
+${{\bf{x}}_b}$
